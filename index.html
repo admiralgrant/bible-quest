@@ -41,7 +41,7 @@
         <input id="aEmail" type="email" placeholder="Email address" autocomplete="email" />
         <div class="pw-wrap">
           <input id="aPassword" type="password" placeholder="Password" autocomplete="current-password" />
-          <button type="button" class="pw-eye" data-target="aPassword" aria-label="Show password">👁</button>
+          <button type="button" class="pw-eye" data-target="aPassword" aria-label="Show password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
         <button id="aLoginBtn" class="gold-btn">Sign in</button>
       </div>
@@ -49,7 +49,7 @@
         <input id="aRegEmail" type="email" placeholder="Email address" autocomplete="email" />
         <div class="pw-wrap">
           <input id="aRegPassword" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" />
-          <button type="button" class="pw-eye" data-target="aRegPassword" aria-label="Show password">👁</button>
+          <button type="button" class="pw-eye" data-target="aRegPassword" aria-label="Show password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
         <button id="aRegBtn" class="gold-btn">Create account</button>
       </div>
@@ -66,28 +66,28 @@
   <section id="home" class="screen hidden">
     <div class="home-top">
       <p class="eyebrow">Deeper</p>
-      <button id="hProfile" class="ghost-btn">👤 Profile</button>
+      <button id="hProfile" class="ghost-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</button>
     </div>
     <h1>Deeper</h1>
     <p class="tagline">Dive deeper into the consciousness of God's word as you relax and play. Quiz, scramble, a verse for your day, and live games with friends.</p>
     <div class="mode-cards">
       <button class="mode-card" data-mode="quiz">
-        <span class="mode-icon">✦</span>
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg></span>
         <b>Quiz</b>
         <span class="mode-sub">Answer questions across six categories</span>
       </button>
       <button class="mode-card" data-mode="scramble">
-        <span class="mode-icon">🔤</span>
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
         <b>Word Scramble</b>
         <span class="mode-sub">Unscramble names and places of the Bible</span>
       </button>
       <button class="mode-card" data-mode="verse">
-        <span class="mode-icon">📖</span>
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
         <b>Verse of the Day</b>
         <span class="mode-sub">A word for your day, shareable</span>
       </button>
       <button class="mode-card" data-mode="group">
-        <span class="mode-icon">👥</span>
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
         <b>Group Quiz (live)</b>
         <span class="mode-sub">Host a live game with your own questions, friends join by code</span>
       </button>
@@ -116,7 +116,7 @@
   <section id="quiz" class="screen hidden">
     <div class="quiz-top">
       <span id="qProgress">Question 1 of 10</span>
-      <span class="streak" id="qStreak">🔥 Streak 0</span>
+      <span class="streak" id="qStreak">Streak 0</span>
     </div>
     <div class="timer"><div id="timerBar"></div></div>
     <p id="qCategory" class="q-cat"></p>
@@ -151,8 +151,8 @@
     <blockquote id="vText" class="verse-text"></blockquote>
     <p id="vRef" class="v-ref"></p>
     <div class="s-actions">
-      <button id="vCopy" class="ghost-btn">📋 Copy</button>
-      <button id="vShare" class="gold-btn">Share verse</button>
+      <button id="vCopy" class="ghost-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <button id="vShare" class="gold-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg> Share verse</button>
     </div>
     <p id="vCopyOk" class="feedback good"></p>
   </section>
@@ -165,12 +165,12 @@
     <p class="tagline">Host a game with questions from the Bible or your own custom questions. Friends join with a code and everyone answers in real time.</p>
     <div class="mode-cards">
       <button class="mode-card" id="gHost">
-        <span class="mode-icon">🎤</span>
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 18v3"/></svg></span>
         <b>Host a game</b>
         <span class="mode-sub">Build your question list and create a live room</span>
       </button>
       <button class="mode-card" id="gJoin">
-        <span class="mode-icon">🎟</span>
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></span>
         <b>Join a game</b>
         <span class="mode-sub">Enter the room code and your name</span>
       </button>
