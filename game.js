@@ -611,6 +611,33 @@
     b.addEventListener("click", () => show(b.dataset.back));
   });
 
+  // ---------- premium icon system (inline SVG, no dependencies) ----------
+  const ICON_PATHS = {
+    sparkles: 'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z M20 3v4 M22 5h-4',
+    type: 'M4 7V4h16v3 M9 20h6 M12 4v16',
+    book: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
+    users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+    mic: 'M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z M19 10v2a7 7 0 0 1-14 0v-2 M12 18v3',
+    ticket: 'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z M13 5v2 M13 17v2 M13 11v2',
+    user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    eye: 'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    eyeoff: 'M9.88 9.88a3 3 0 1 0 4.24 4.24 M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68 M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61 M2 2l20 20',
+    copy: 'M9 9h13v13H9z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+    share: 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8 M16 6l-4-4-4 4 M12 2v13',
+    flame: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+    lock: 'M5 11h14v11H5z M7 11V7a5 5 0 0 1 10 0v4',
+    church: 'M3 10.5 12 4l9 6.5 M5 9.5V21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5 M12 12v5 M10.25 14.5h3.5',
+    trophy: 'M6 9H4.5a2.5 2.5 0 0 1 0-5H6 M18 9h1.5a2.5 2.5 0 0 0 0-5H18 M4 22h16 M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22 M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22 M18 2H6v7a6 6 0 0 0 12 0V2Z',
+    chevron: 'm15 18-6-6 6-6',
+  };
+  const IC = (name, cls = "ic") =>
+    `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
+
+  // swap back buttons to chevron icons (IC must be declared first)
+  document.querySelectorAll(".back").forEach((b) => {
+    b.innerHTML = `${IC("chevron", "ic")} Back`;
+  });
+
   // ---------- Quiz ----------
   const premiumState = { packs: [], churchPack: null, plan: 'free' };
   const loadPacks = async () => {
@@ -661,14 +688,14 @@
       premiumState.packs.forEach((p) => {
         const btn = document.createElement("button");
         btn.className = "cat-btn" + (p.locked ? " locked" : "");
-        btn.innerHTML = `<span>${p.locked ? "🔒" : "✨"} ${p.title}</span><span>${p.count} questions</span>`;
+        btn.innerHTML = `<span>${p.locked ? IC("lock", "ic-sm") : IC("sparkles", "ic-sm")} ${p.title}</span><span>${p.count} questions</span>`;
         btn.addEventListener("click", () => p.locked ? show("pricing") : startPremium(p.key));
         wrap.appendChild(btn);
       });
       if (premiumState.churchPack) {
         const btn = document.createElement("button");
         btn.className = "cat-btn";
-        btn.innerHTML = `<span>⛪ ${premiumState.churchPack.title}</span><span>${premiumState.churchPack.count} questions</span>`;
+        btn.innerHTML = `<span>${IC("church", "ic-sm")} ${premiumState.churchPack.title}</span><span>${premiumState.churchPack.count} questions</span>`;
         btn.addEventListener("click", () => startPremium("church"));
         wrap.appendChild(btn);
       }
@@ -704,7 +731,7 @@
   const renderQuestion = () => {
     const q = quiz.questions[quiz.idx];
     $("qProgress").textContent = `Question ${quiz.idx + 1} of ${quiz.questions.length}`;
-    $("qStreak").textContent = `🔥 Streak ${quiz.streak}`;
+    $("qStreak").innerHTML = `${IC("flame", "ic-sm")} Streak ${quiz.streak}`;
     $("qCategory").textContent = CATEGORIES[q.cat].label + (q.lvl ? ` · ${LEVELS[q.lvl]}` : "");
     $("qText").textContent = q.q;
     const opts = $("qOptions");
@@ -1182,7 +1209,7 @@
           m.standings.forEach((p, i) => {
             const el = document.createElement("div");
             el.className = "g-q";
-            el.innerHTML = `<span><span class="rank-badge">${i === 0 ? "🏆" : i + 1 + "."}</span>${p.name} — ${p.score}</span>`;
+            el.innerHTML = `<span><span class="rank-badge">${i === 0 ? IC("trophy", "ic-xs") : i + 1 + "."}</span>${p.name} — ${p.score}</span>`;
             fin.appendChild(el);
           });
         }
@@ -1194,7 +1221,7 @@
         m.standings.forEach((p, i) => {
           const el = document.createElement("div");
           el.className = "g-q";
-          el.innerHTML = `<span><span class="rank-badge">${i === 0 ? "🏆" : i + 1 + "."}</span>${p.name} — ${p.score}</span>`;
+          el.innerHTML = `<span><span class="rank-badge">${i === 0 ? IC("trophy", "ic-xs") : i + 1 + "."}</span>${p.name} — ${p.score}</span>`;
           fin.appendChild(el);
         });
       } else if (m.t === "host-left") {
@@ -1213,7 +1240,7 @@
     players.forEach((p) => {
       const el = document.createElement("div");
       el.className = "g-q";
-      el.innerHTML = `<span>👤 ${p}</span>`;
+      el.innerHTML = `<span>${IC("user", "ic-sm")} ${p}</span>`;
       wrap.appendChild(el);
     });
   };
@@ -1299,7 +1326,7 @@
       const input = $(eye.dataset.target);
       const show = input.type === "password";
       input.type = show ? "text" : "password";
-      eye.textContent = show ? "🙈" : "👁";
+      eye.innerHTML = show ? IC("eyeoff") : IC("eye");
       eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
     });
   });
@@ -1429,7 +1456,7 @@
         : '<div class="g-q"><span>No games yet. Be the first!</span></div>';
       const lb = await api("/leaderboard");
       $("pBoard").innerHTML = lb.board.length
-        ? lb.board.map((b, i) => `<div class="g-q"><span><span class="rank-badge">${i === 0 ? "🏆" : i + 1 + "."}</span>${b.email.split("@")[0]} — ${b.games} games</span></div>`).join("")
+        ? lb.board.map((b, i) => `<div class="g-q"><span><span class="rank-badge">${i === 0 ? IC("trophy", "ic-xs") : i + 1 + "."}</span>${b.email.split("@")[0]} — ${b.games} games</span></div>`).join("")
         : '<div class="g-q"><span>Leaderboard fills as games are played.</span></div>';
     } catch (e) {
       $("pName").textContent = "Could not load profile";
