@@ -216,6 +216,7 @@ h2 {
 .price-card .gold-btn { width: 100%; }
 .a-input { width: 100%; box-sizing: border-box; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px; color: var(--ink); font-family: var(--sans); font-size: 14.5px; }
 .cat-btn.locked { opacity: 0.62; }
+.warn-chip { display: inline-block; margin-top: 6px; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(255,170,60,0.13); color: #ffbe63; letter-spacing: 0.05em; }
 #pChurch { display: flex; flex-direction: column; gap: 8px; }
 
 .grade {
