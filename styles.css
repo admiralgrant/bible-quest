@@ -179,6 +179,14 @@ h2 {
 .host-btn { align-self: flex-end; }
 .rank-badge { color: var(--gold); font-weight: 700; margin-right: 6px; }
 
+.home-top { display: flex; justify-content: space-between; align-items: center; }
+.home-top .eyebrow { margin: 0; }
+.auth-box { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid rgba(212,175,55,0.22); border-radius: 16px; padding: 16px; }
+.auth-box input { width: 100%; box-sizing: border-box; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px; color: var(--ink); font-family: var(--sans); font-size: 14.5px; }
+.auth-box input::placeholder { color: var(--muted); }
+.auth-box .gold-btn { width: 100%; }
+#aLogin, #aRegister { display: flex; flex-direction: column; gap: 10px; }
+
 .grade {
   font-size: clamp(44px, 12vw, 64px);
   font-weight: 700;
