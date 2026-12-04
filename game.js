@@ -166,6 +166,7 @@
 
   // ---------- Live room server ----------
   const LIVE_URL = "https://written-film-relationships-oakland.trycloudflare.com";
+  const APP_LINK = "https://admiralgrant.github.io/bible-quest";
 
   // ---------- more questions (all categories grow) ----------
   const MORE_QUESTIONS = {
@@ -267,8 +268,247 @@
     ],
   };
   Object.entries(MORE_QUESTIONS).forEach(([key, list]) => {
-    CATEGORIES[key].questions = CATEGORIES[key].questions.concat(list);
+    const existing = new Set(CATEGORIES[key].questions.map((q) => q[0]));
+    CATEGORIES[key].questions = CATEGORIES[key].questions.concat(list.filter((q) => !existing.has(q[0])));
   });
+
+  // ---------- difficulty-leveled expansion (level: 1 easy, 2 regular, 3 intermediate, 4 hard) ----------
+  const MEGA_QUESTIONS = {
+    ot: [
+      ["Who was the first man?", ["Adam", "Noah", "Abraham", "Seth"], 0, 1],
+      ["What did God create on the first day?", ["Animals", "Light", "The sun", "The sea"], 1, 1],
+      ["Who was Adam's first son?", ["Abel", "Cain", "Seth", "Enoch"], 1, 1],
+      ["How many days and nights did it rain in the flood?", ["Seven", "Thirty", "Forty", "Fifty"], 2, 1],
+      ["Who was Abraham's wife?", ["Rebekah", "Sarah", "Leah", "Hagar"], 1, 1],
+      ["What did Joseph's brothers sell him for?", ["Gold", "Twenty pieces of silver", "A coat", "Land"], 1, 1],
+      ["Who found baby Moses in the river?", ["Miriam", "Pharaoh's daughter", "Jochebed", "Zipporah"], 1, 1],
+      ["What food fell from heaven for Israel?", ["Bread", "Manna", "Figs", "Quail only"], 1, 1],
+      ["Who was the mother of Samuel?", ["Hannah", "Peninnah", "Ruth", "Deborah"], 0, 1],
+      ["What did David use to defeat Goliath?", ["A sword", "A sling and a stone", "A spear", "A bow"], 1, 1],
+      ["Which son of Jacob was sold into slavery?", ["Judah", "Joseph", "Levi", "Benjamin"], 1, 2],
+      ["What sign did God give Noah after the flood?", ["A star", "A rainbow", "A dove", "A pillar of fire"], 1, 2],
+      ["Who was Jacob's twin brother?", ["Esau", "Laban", "Isaac", "Ishmael"], 0, 2],
+      ["Which city's walls fell after Israel marched around it?", ["Jerusalem", "Jericho", "Ai", "Bethel"], 1, 2],
+      ["Who was the father of King David?", ["Saul", "Jesse", "Boaz", "Obed"], 1, 2],
+      ["Who led Israel across the Red Sea?", ["Aaron", "Moses", "Joshua", "Miriam"], 1, 2],
+      ["What did Samson use to defeat a thousand Philistines?", ["A sword", "The jawbone of a donkey", "His bare hands", "A sling"], 1, 2],
+      ["Who was the wisest king of Israel?", ["David", "Solomon", "Saul", "Hezekiah"], 1, 2],
+      ["What did Esau sell for a bowl of stew?", ["His land", "His birthright", "His flocks", "His blessing"], 1, 2],
+      ["Who was Joseph's younger brother?", ["Judah", "Benjamin", "Simeon", "Levi"], 1, 2],
+      ["How many plagues struck Egypt?", ["Seven", "Nine", "Ten", "Twelve"], 2, 2],
+      ["What did God change Jacob's name to?", ["Judah", "Israel", "Joseph", "Abraham"], 1, 2],
+      ["Who was the prophet who confronted King David over Bathsheba?", ["Nathan", "Samuel", "Gad", "Elijah"], 0, 3],
+      ["Which judge defeated the Midianites with 300 men and trumpets?", ["Samson", "Gideon", "Jephthah", "Ehud"], 1, 3],
+      ["What was the name of the tent where God met with Israel in the wilderness?", ["The temple", "The tabernacle", "The synagogue", "The sanctuary of Shiloh"], 1, 3],
+      ["Who succeeded David as king instead of Adonijah?", ["Absalom", "Solomon", "Rehoboam", "Amnon"], 1, 3],
+      ["Which prophet's bones revived a dead man who touched them?", ["Elijah", "Elisha", "Isaiah", "Samuel"], 1, 3],
+      ["What was the ark of the covenant carried on?", ["A cart always", "Poles on priests' shoulders", "Camels", "A wagon of oxen"], 1, 3],
+      ["Which king of Israel was killed in the battle at Mount Gilboa?", ["Saul", "David", "Ahab", "Jehoram"], 0, 4],
+      ["What was Uzzah struck down for touching?", ["The altar", "The ark of the covenant", "The bronze serpent", "The showbread"], 1, 4],
+      ["Which son of Jacob was promised the scepter would not depart?", ["Judah", "Joseph", "Levi", "Reuben"], 0, 4],
+      ["How old was Moses when he died?", ["80", "100", "120", "140"], 2, 4],
+      ["What did Melchizedek, king of Salem, offer Abraham?", ["Gold and silver", "Bread and wine", "Oil and grain", "Sheep and goats"], 1, 4],
+    ],
+    psalms: [
+      ["Who is described as our shepherd in Psalm 23?", ["Moses", "The Lord", "David", "An angel"], 1, 1],
+      ["Psalm 23: 'He leads me beside…'", ["green pastures", "still waters", "quiet valleys", "flowing rivers"], 1, 1],
+      ["What does Psalm 119 celebrate most?", ["Creation", "God's word", "The temple", "The king"], 1, 1],
+      ["Psalm 23 says 'The Lord is my shepherd; I shall…'", ["not fear", "not want", "rejoice", "be strong"], 1, 1],
+      ["Psalm 121: 'I lift up my eyes to the…'", ["sky", "hills", "temple", "stars"], 1, 1],
+      ["How many Psalms are there?", ["100", "120", "150", "180"], 2, 2],
+      ["Who wrote most of the Psalms?", ["Solomon", "David", "Moses", "Asaph"], 1, 2],
+      ["Psalm 23: 'Even though I walk through the valley of the shadow of death, I will…'", ["fear no evil", "not stumble", "find rest", "see light"], 0, 2],
+      ["Psalm 46: 'God is our refuge and…'", ["strength", "comfort", "shield", "song"], 0, 2],
+      ["Psalm 1 says the blessed man meditates on God's law…", ["morning and evening", "day and night", "on the Sabbath", "at the temple"], 1, 2],
+      ["Psalm 150 tells us to praise God with…", ["silence", "instruments and dancing", "fasting", "pilgrimage"], 1, 2],
+      ["Which Psalm begins 'The Lord is my light and my salvation'?", ["Psalm 23", "Psalm 27", "Psalm 51", "Psalm 91"], 1, 2],
+      ["Psalm 103: 'Bless the Lord, O my…'", ["heart", "soul", "spirit", "mind"], 1, 2],
+      ["Psalm 34: 'O taste and see that the Lord is…'", ["great", "good", "holy", "merciful"], 1, 2],
+      ["Which Psalm is called the song of Moses, the man of God?", ["Psalm 23", "Psalm 90", "Psalm 100", "Psalm 137"], 1, 3],
+      ["Psalm 119 is divided into sections according to…", ["The 12 tribes", "The Hebrew alphabet", "The feasts", "The commandments"], 1, 3],
+      ["Psalm 137 laments captivity beside the rivers of…", ["Egypt", "Babylon", "Assyria", "Persia"], 1, 3],
+      ["'Create in me a clean heart, O God' is from which Psalm?", ["Psalm 32", "Psalm 51", "Psalm 103", "Psalm 139"], 1, 3],
+      ["Which Psalm is the longest in the Bible?", ["Psalm 90", "Psalm 119", "Psalm 150", "Psalm 78"], 1, 3],
+      ["'Unless the Lord builds the house' opens which Psalm?", ["Psalm 127", "Psalm 121", "Psalm 133", "Psalm 23"], 0, 3],
+      ["Which Psalm says God knows our thoughts from afar?", ["Psalm 23", "Psalm 139", "Psalm 91", "Psalm 103"], 1, 3],
+      ["Which Psalm was sung at the Passover meal?", ["Psalm 23", "Psalms 113-118 (the Hallel)", "Psalm 51", "Psalm 150"], 1, 4],
+      ["'My God, my God, why have you forsaken me?' opens which Psalm?", ["Psalm 22", "Psalm 51", "Psalm 69", "Psalm 88"], 0, 4],
+      ["Which Psalm is the shortest?", ["Psalm 117", "Psalm 131", "Psalm 150", "Psalm 119"], 0, 4],
+      ["How many times does Psalm 136 repeat 'His love endures forever'?", ["7", "12", "26", "40"], 2, 4],
+      ["Which Psalm contains the words Jesus quoted on the cross: 'Into your hands I commit my spirit'?", ["Psalm 22", "Psalm 31", "Psalm 69", "Psalm 91"], 1, 4],
+      ["Psalm 110 is about…", ["A royal psalm of the priest-king", "The fall of Jerusalem", "The exodus", "The flood"], 0, 4],
+      ["Which Psalm describes God's word as sweeter than honey?", ["Psalm 19", "Psalm 119", "Psalm 1", "Psalm 34"], 0, 4],
+    ],
+    prophets: [
+      ["Which prophet was swallowed by a great fish?", ["Jonah", "Elijah", "Amos", "Joel"], 0, 1],
+      ["Where did Jonah refuse to go?", ["Babylon", "Nineveh", "Jerusalem", "Tyre"], 1, 1],
+      ["Which prophet was taken to heaven in a whirlwind?", ["Elijah", "Elisha", "Enoch", "Isaiah"], 0, 1],
+      ["What prophet announced the birth of Jesus to Mary?", ["An angel", "The prophet Simeon", "John the Baptist", "Elizabeth"], 0, 1],
+      ["Which prophet rode on a donkey that spoke?", ["Jonah", "Balaam", "Amos", "Hosea"], 1, 1],
+      ["What city did Jonah preach to?", ["Jerusalem", "Nineveh", "Babylon", "Tyre"], 1, 1],
+      ["Which prophet's name means 'The Lord saves'?", ["Isaiah", "Jeremiah", "Ezekiel", "Daniel"], 0, 2],
+      ["Who interpreted Nebuchadnezzar's dream of a great statue?", ["Joseph", "Daniel", "Ezekiel", "Jeremiah"], 1, 2],
+      ["Which prophet survived a den of lions?", ["Elijah", "Daniel", "Jeremiah", "Ezekiel"], 1, 2],
+      ["Which prophet saw a vision of the valley of dry bones?", ["Isaiah", "Ezekiel", "Daniel", "Zechariah"], 1, 2],
+      ["Who was the great prophet at Mount Carmel against the prophets of Baal?", ["Elisha", "Elijah", "Samuel", "Nathan"], 1, 2],
+      ["Which prophet predicted the suffering servant of Isaiah 53?", ["Jeremiah", "Isaiah", "Ezekiel", "Zechariah"], 1, 2],
+      ["What did the prophet Amos do before being called?", ["A fisherman", "A shepherd and fig farmer", "A tax collector", "A priest"], 1, 3],
+      ["Which prophet wrote the shortest book of the Old Testament?", ["Obadiah", "Joel", "Nahum", "Haggai"], 0, 3],
+      ["Which prophet saw the vision of the four living creatures by the Chebar river?", ["Daniel", "Ezekiel", "Isaiah", "Zechariah"], 1, 3],
+      ["Which minor prophet describes God's complaint against Edom?", ["Jonah", "Obadiah", "Micah", "Nahum"], 1, 3],
+      ["Which prophet foretold 'They will look on me, the one they have pierced'?", ["Zechariah", "Micah", "Hosea", "Joel"], 0, 4],
+      ["Which prophet announced the 70 weeks prophecy about the Messiah?", ["Ezekiel", "Daniel", "Zechariah", "Haggai"], 1, 4],
+      ["Which prophet's book ends with 'lest I come and strike the land with a curse'?", ["Malachi", "Zechariah", "Haggai", "Obadiah"], 0, 4],
+      ["Which prophet foretold the sun turning to darkness before the day of the Lord?", ["Joel", "Amos", "Nahum", "Zephaniah"], 0, 4],
+      ["Which prophet was commanded to lie on his side for 390 days?", ["Ezekiel", "Jeremiah", "Hosea", "Daniel"], 0, 4],
+    ],
+    jesus: [
+      ["Where was Jesus born?", ["Nazareth", "Bethlehem", "Jerusalem", "Capernaum"], 1, 1],
+      ["Who was Jesus' earthly mother?", ["Elizabeth", "Mary", "Martha", "Anna"], 1, 1],
+      ["What was Joseph's trade?", ["Fisherman", "Carpenter", "Shepherd", "Tax collector"], 1, 1],
+      ["How many disciples did Jesus choose?", ["10", "12", "7", "15"], 1, 1],
+      ["Where did Jesus grow up?", ["Bethlehem", "Nazareth", "Jerusalem", "Cana"], 1, 1],
+      ["What did Jesus turn water into at Cana?", ["Wine", "Oil", "Milk", "Honey"], 0, 1],
+      ["Who baptized Jesus?", ["Peter", "John the Baptist", "Andrew", "James"], 1, 1],
+      ["How did Jesus enter Jerusalem on Palm Sunday?", ["On a horse", "On a donkey", "Walking", "On a chariot"], 1, 1],
+      ["What was Jesus' first recorded miracle?", ["Feeding the 5,000", "Water into wine", "Walking on water", "Healing a blind man"], 1, 2],
+      ["Who denied Jesus three times?", ["Judas", "Peter", "Thomas", "John"], 1, 2],
+      ["How many loaves and fish fed the 5,000?", ["Two loaves and five fish", "Five loaves and two fish", "Seven loaves and a few fish", "One loaf and one fish"], 1, 2],
+      ["Who betrayed Jesus for thirty pieces of silver?", ["Peter", "Judas Iscariot", "Caiaphas", "Herod"], 1, 2],
+      ["What did Jesus say on the cross: 'Father, forgive them, for they…'", ["know not what they do", "have sinned", "are blind", "did not believe"], 0, 2],
+      ["Where did Jesus pray before his arrest?", ["Mount of Olives", "Gethsemane", "Calvary", "The upper room"], 1, 2],
+      ["Who rolled away the stone from Jesus' tomb?", ["An angel", "The guards", "The women", "Peter"], 0, 2],
+      ["How long was Jesus in the tomb?", ["One day", "Three days", "Seven days", "Forty days"], 1, 2],
+      ["Who was the tax collector who climbed a tree to see Jesus?", ["Matthew", "Zacchaeus", "Levi", "Bartimaeus"], 1, 2],
+      ["What was the name of the disciple Jesus raised from the dead?", ["Lazarus", "Jairus' son", "The widow's son", "Stephen"], 0, 3],
+      ["In the parable of the sower, what does the seed represent?", ["The church", "The word of God", "The Holy Spirit", "Faith"], 1, 3],
+      ["Which disciple was also called Didymus?", ["Peter", "Thomas", "Nathaniel", "Philip"], 1, 3],
+      ["What did Jesus write on the ground when the adulterous woman was brought?", ["Nothing is recorded", "The law", "The names of accusers", "A prophecy"], 0, 3],
+      ["What was the name of the pool where Jesus healed the man of 38 years?", ["Siloam", "Bethesda", "Gihon", "Kidron"], 1, 4],
+      ["Who helped carry Jesus' cross?", ["Simon of Cyrene", "Joseph of Arimathea", "A Roman soldier", "John"], 0, 3],
+      ["How many times did Jesus appear after his resurrection before ascending?", ["3", "5", "10", "Many times over 40 days"], 3, 4],
+      ["On which mountain did Jesus give the Great Commission?", ["Mount of Olives", "A mountain in Galilee", "Mount Sinai", "Mount Zion"], 1, 4],
+      ["Which feast was being celebrated at the Last Supper?", ["Tabernacles", "Passover", "Pentecost", "Hanukkah"], 1, 4],
+      ["What language did Jesus most likely speak daily?", ["Greek", "Aramaic", "Latin", "Hebrew only"], 1, 4],
+      ["Who was the high priest at Jesus' trial?", ["Annas", "Caiaphas", "Gamaliel", "Nicodemus"], 1, 4],
+    ],
+    nt: [
+      ["How many books are in the New Testament?", ["22", "24", "27", "30"], 2, 1],
+      ["Who wrote the Acts of the Apostles?", ["Paul", "Luke", "Peter", "Barnabas"], 1, 1],
+      ["Which Gospel comes first in the Bible?", ["Mark", "Matthew", "Luke", "John"], 1, 1],
+      ["Where was Paul from?", ["Rome", "Tarsus", "Antioch", "Jerusalem"], 1, 1],
+      ["Who was the first Christian martyr?", ["James", "Stephen", "Peter", "Silas"], 1, 1],
+      ["What was Peter's occupation before following Jesus?", ["Tax collector", "Fisherman", "Carpenter", "Tentmaker"], 1, 1],
+      ["What did the apostles receive at Pentecost?", ["Fire from heaven", "The Holy Spirit", "New robes", "Manna"], 1, 1],
+      ["Which book describes the armor of God?", ["Romans", "Ephesians", "Galatians", "Colossians"], 1, 1],
+      ["Who accompanied Paul on his first missionary journey?", ["Silas", "Barnabas", "Timothy", "Titus"], 1, 1],
+      ["Where was Paul shipwrecked?", ["Cyprus", "Malta", "Crete", "Sicily"], 1, 2],
+      ["Who was the Roman centurion who became the first Gentile convert?", ["Julius", "Cornelius", "Claudius", "Longinus"], 1, 2],
+      ["Which letter is called the epistle of joy?", ["Romans", "Philippians", "Galatians", "Jude"], 1, 2],
+      ["Who wrote most of the letters of the New Testament?", ["Peter", "Paul", "John", "James"], 1, 2],
+      ["What was Paul's trade?", ["Fisherman", "Tentmaker", "Carpenter", "Scribe"], 1, 2],
+      ["Which book of the Bible has the shortest verse, 'Jesus wept'?", ["Matthew", "John", "Mark", "Luke"], 1, 2],
+      ["Which woman was a seller of purple in Philippi?", ["Priscilla", "Lydia", "Dorcas", "Phoebe"], 1, 2],
+      ["Who was Timothy's grandmother, known for her sincere faith?", ["Eunice", "Lois", "Lydia", "Priscilla"], 1, 2],
+      ["How many missionary journeys did Paul make?", ["Two", "Three", "Four", "Five"], 1, 2],
+      ["Which Gospel opens with 'In the beginning was the Word'?", ["Matthew", "John", "Mark", "Luke"], 1, 3],
+      ["Who wrote the book of Hebrews?", ["Paul", "Unknown — the author is not named", "Barnabas", "Apollos"], 1, 3],
+      ["Which epistle says faith without works is dead?", ["Romans", "James", "Hebrews", "1 Peter"], 1, 3],
+      ["What was the sign of the covenant in the New Testament?", ["Circumcision", "Baptism", "The rainbow", "The Sabbath"], 1, 3],
+      ["Who was the jailer in Philippi converted after the earthquake?", ["A Roman citizen of Philippi", "The Philippian jailer", "Lydia's husband", "A temple guard"], 1, 3],
+      ["Which two books begin with a greeting to Theophilus?", ["Luke and Acts", "Romans and Hebrews", "John and Revelation", "Mark and 2 Peter"], 0, 3],
+      ["What happened to the apostle John at the end of his life?", ["He was exiled to Patmos", "He was beheaded", "He was crucified upside down", "He was stoned"], 0, 3],
+      ["Which council decided Gentile converts need not be circumcised?", ["The Council of Nicaea", "The Jerusalem Council", "The Council of Antioch", "The Roman Council"], 1, 4],
+      ["In Revelation, how many churches received letters?", ["Five", "Seven", "Ten", "Twelve"], 1, 4],
+      ["Who wrote the Gospel account known for its orderly, researched history?", ["Matthew", "Luke", "Mark", "John"], 1, 4],
+    ],
+    general: [
+      ["How many books are in the whole Bible?", ["39", "55", "66", "73"], 2, 1],
+      ["What is the first book of the Bible?", ["Genesis", "Exodus", "Psalms", "Matthew"], 0, 1],
+      ["What is the last book of the Bible?", ["Jude", "Revelation", "Malachi", "Acts"], 1, 1],
+      ["What do we call the first five books of the Bible?", ["The Pentateuch", "The Gospels", "The Epistles", "The Prophets"], 0, 1],
+      ["How many days of creation are described in Genesis?", ["Five", "Six", "Seven", "Ten"], 1, 1],
+      ["Who was the strong man whose strength was in his hair?", ["Goliath", "Samson", "Saul", "Hercules"], 1, 1],
+      ["What is the shortest verse in the Bible?", ["God is love", "Jesus wept", "Rejoice always", "Pray always"], 1, 2],
+      ["What were the names of the two testaments?", ["Old and New", "First and Second", "Law and Grace", "Covenant and Promise"], 0, 2],
+      ["How many days did God take to create the heavens and the earth?", ["Three", "Five", "Six", "Seven"], 2, 2],
+      ["What day did God rest?", ["The sixth day", "The seventh day", "The first day", "The last day"], 1, 2],
+      ["What is the 'good news' of Jesus called?", ["The parable", "The gospel", "The epistle", "The psalm"], 1, 2],
+      ["Who are the twelve tribes descended from?", ["Abraham", "Jacob", "Isaac", "Moses"], 1, 2],
+      ["Which disciple was a doctor?", ["Matthew", "Luke", "Mark", "John"], 1, 2],
+      ["What book records Israel's journey out of Egypt?", ["Genesis", "Exodus", "Numbers", "Deuteronomy"], 1, 2],
+      ["Who was the first martyr in the Bible?", ["Stephen", "Abel", "James", "John the Baptist"], 1, 2],
+      ["How long did Israel wander in the wilderness?", ["20 years", "30 years", "40 years", "50 years"], 2, 2],
+      ["Which city is called the city of David?", ["Jerusalem", "Bethlehem", "Hebron", "Nazareth"], 0, 3],
+      ["What does the word 'Bible' mean?", ["The books", "The truth", "The story", "The word"], 0, 3],
+      ["Which Gospel was likely written first?", ["Matthew", "Mark", "Luke", "John"], 1, 3],
+      ["What does 'Hosanna' mean?", ["Save us, we pray", "Praise the Lord", "Peace be with you", "God is great"], 0, 3],
+      ["What does 'Amen' mean?", ["So be it / truly", "Forever", "Praise", "Come, Lord"], 0, 3],
+      ["What is the great theme of the book of Ruth?", ["Justice", "Redemption", "Prophecy", "War"], 1, 3],
+      ["Which Old Testament book is quoted most in the New Testament?", ["Isaiah", "Psalms", "Genesis", "Deuteronomy"], 1, 4],
+      ["What is the approximate span of years covered by the Old Testament?", ["About 1,000 years", "About 2,000 years", "About 4,000 years", "About 6,000 years"], 2, 4],
+      ["Which biblical book never mentions God directly?", ["Jonah", "Esther", "Ruth", "Song of Songs"], 1, 4],
+      ["What language was the book of Daniel partly written in?", ["Hebrew only", "Aramaic", "Greek", "Latin"], 1, 4],
+      ["Who is the most mentioned woman in the Bible by name?", ["Mary", "Sarah", "Esther", "Ruth"], 0, 4],
+      ["How many authors wrote the Bible over about 1,500 years?", ["About 20", "About 40", "About 66", "About 100"], 1, 4],
+    ],
+    deep: [
+      ["What did Jesus say to the thief on the cross?", ["Repent and be baptized", "Today you will be with me in paradise", "Your sins are many", "Go in peace"], 1, 3],
+      ["Which covenant promised a descendant whose throne would last forever?", ["The Abrahamic covenant", "The Davidic covenant", "The Mosaic covenant", "The Noahic covenant"], 1, 3],
+      ["What is the doctrine of Christ's return called?", ["The ascension", "The second coming", "The transfiguration", "The resurrection"], 1, 2],
+      ["What does 'propitiation' mean?", ["A prophecy", "Christ's sacrifice turning away God's wrath", "A parable", "The law"], 1, 4],
+      ["Which book calls Jesus our great High Priest?", ["Romans", "Hebrews", "James", "Revelation"], 1, 3],
+      ["What is the Greek word for 'word' in John 1:1?", ["Rhema", "Logos", "Agape", "Charis"], 1, 4],
+      ["In what form did the Holy Spirit descend at Jesus' baptism?", ["Fire", "A dove", "A cloud", "A wind"], 1, 2],
+      ["Which Old Testament figure is a 'type' of Christ by being lifted up for healing?", ["The bronze serpent", "The golden calf", "The brazen altar", "The mercy seat"], 0, 4],
+      ["What was the veil of the temple a symbol of?", ["God's hidden face", "The separation between God and man", "The law's curse", "The temple's glory"], 1, 3],
+      ["What is the 'greatest commandment' according to Jesus?", ["Honor your parents", "Love God with all your heart, soul and mind", "Do not kill", "Keep the Sabbath"], 1, 2],
+      ["Which of the following is NOT one of the Ten Commandments?", ["Honor your father and mother", "Remember the Sabbath day", "Love your neighbor as yourself", "You shall not steal"], 2, 3],
+      ["What does 'justification by faith' mean?", ["Faith earns salvation", "God declares us righteous through faith in Christ", "Works plus faith save", "Faith is a work"], 1, 3],
+      ["How many times does the Bible describe Jesus as our advocate?", ["Once", "Twice", "Three times", "Not at all"], 0, 4],
+      ["Which New Testament book describes Jesus as the 'lamb that was slain'?", ["Matthew", "Revelation", "Hebrews", "1 Peter"], 1, 3],
+      ["What is the 'fear of the Lord' described as in Proverbs?", ["Dread of punishment", "The beginning of wisdom", "A sign of weakness", "An Old Testament relic"], 1, 2],
+      ["Which two Old Testament figures appeared with Jesus at the Transfiguration?", ["Abraham and Isaac", "Moses and Elijah", "Elijah and Elisha", "David and Solomon"], 1, 3],
+      ["What does 'grace' mean in the Bible?", ["God's earned favor", "God's unearned favor", "A church ritual", "Mercy only"], 1, 1],
+    ],
+    maps: [
+      ["What is the longest river mentioned in the Bible?", ["The Jordan", "The Euphrates", "The Nile", "The Tigris"], 1, 2],
+      ["On what mountain did Moses receive the Ten Commandments?", ["Nebo", "Sinai", "Carmel", "Zion"], 1, 1],
+      ["Which sea did Peter walk on toward Jesus?", ["The Dead Sea", "The Sea of Galilee", "The Red Sea", "The Mediterranean"], 1, 1],
+      ["What was the hometown of Jesus?", ["Bethlehem", "Nazareth", "Capernaum", "Jericho"], 1, 1],
+      ["Where was the tower of Babel built?", ["Egypt", "Shinar", "Assyria", "Canaan"], 1, 3],
+      ["Which city was Paul's hometown in Cilicia?", ["Damascus", "Tarsus", "Ephesus", "Troas"], 1, 2],
+      ["What mountain was Abraham commanded to sacrifice Isaac on?", ["Moriah", "Sinai", "Carmel", "Ararat"], 0, 3],
+      ["Which country did Abraham's family leave to go to Canaan?", ["Egypt", "Ur of the Chaldeans", "Babylon", "Midian"], 1, 2],
+      ["Where did the ark come to rest?", ["Mount Sinai", "Mount Ararat", "Mount Nebo", "Mount Hermon"], 1, 2],
+      ["What was the ancient name of Israel's northern kingdom capital?", ["Jerusalem", "Samaria", "Shechem", "Bethel"], 1, 2],
+      ["How many gates does the New Jerusalem have in Revelation?", ["7", "10", "12", "24"], 2, 3],
+      ["Which road did Paul travel on when he met Jesus?", ["The Appian Way", "The Damascus road", "The Jericho road", "The King's Highway"], 1, 2],
+      ["Where did the battle of Armageddon get its name?", ["A valley", "The mountain of Megiddo", "A river", "A desert"], 1, 3],
+      ["Which sea has no fish because of its salt content?", ["The Red Sea", "The Dead Sea", "The Sea of Galilee", "The Mediterranean"], 1, 2],
+      ["Where was Jonah headed when he fled from God?", ["Nineveh", "Tarshish", "Babylon", "Egypt"], 1, 3],
+      ["How long was the wall of the New Jerusalem in Revelation?", ["1,200 stadia", "144 cubits", "12,000 furlongs", "100 miles"], 1, 4],
+      ["Which two cities were destroyed with Sodom?", ["Gomorrah and Admah", "Gomorrah and Zoar", "Gomorrah and Zeboiim", "Gomorrah and Sidon"], 0, 4],
+      ["How far is Bethany from Jerusalem?", ["About 2 miles", "About 10 miles", "About 25 miles", "About 50 miles"], 0, 4],
+    ],
+  };
+  Object.entries(MEGA_QUESTIONS).forEach(([key, list]) => {
+    const existing = new Set(CATEGORIES[key].questions.map((q) => q[0]));
+    CATEGORIES[key].questions = CATEGORIES[key].questions.concat(list.filter((q) => !existing.has(q[0])));
+  });
+
+  // normalize difficulty levels: [q, options, answer] -> [q, options, answer, level]
+  const DEFAULT_LEVEL = { deep: 3, maps: 3 };
+  Object.entries(CATEGORIES).forEach(([key, c]) => {
+    const dl = DEFAULT_LEVEL[key] || 2;
+    c.questions = c.questions.map((q) => (q.length > 3 ? q : q.concat(dl)));
+  });
+  const LEVELS = { 1: "Easy", 2: "Regular", 3: "Intermediate", 4: "Hard" };
+  const levelCounts = (key) => {
+    const counts = { mixed: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+    CATEGORIES[key].questions.forEach((q) => { counts[q[3]]++; counts.mixed++; });
+    return counts;
+  };
 
   // ---------- Verse of the day ----------
   const VERSES = [
@@ -320,7 +560,7 @@
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
     scramble: $("scramble"), result: $("result"),
     verse: $("verse"), group: $("group"), room: $("room"),
-    auth: $("auth"), profile: $("profile"), pricing: $("pricing"),
+    auth: $("auth"), profile: $("profile"), pricing: $("pricing"), levels: $("levels"),
   };
   const show = (name) => {
     Object.values(screens).forEach((s) => s.classList.add("hidden"));
@@ -378,6 +618,34 @@
     try { premiumState.plan = 'free'; const d = await api('/packs'); Object.assign(premiumState, d); }
     catch (e) { /* offline / not signed in */ }
   };
+  const showLevels = (key) => {
+    const c = CATEGORIES[key];
+    $("lvlEyebrow").textContent = c.label;
+    $("lvlTitle").textContent = "Choose your level";
+    const counts = levelCounts(key);
+    const wrap = $("lvlList");
+    wrap.innerHTML = "";
+    const opts = [["mixed", "Mixed", "A blend of every level"], [1, "Easy", "A gentle start"], [2, "Regular", "The classic experience"], [3, "Intermediate", "For growing students"], [4, "Hard", "For the deep ones"]];
+    opts.forEach(([val, name, sub]) => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn";
+      btn.innerHTML = `<span><b>${name}</b><br><span class="mode-sub">${sub}</span></span><span>${counts[val]} questions</span>`;
+      btn.addEventListener("click", () => startQuiz(key, val));
+      wrap.appendChild(btn);
+    });
+    show("levels");
+  };
+  const recentKey = (catKey) => `deeper_recent_${catKey}`;
+  const recentPlayed = (catKey) => {
+    try { return JSON.parse(localStorage.getItem(recentKey(catKey)) || "[]"); } catch { return []; }
+  };
+  const markPlayed = (catKey, questions) => {
+    try {
+      const prev = recentPlayed(catKey);
+      const next = prev.concat(questions.map((q) => q.q)).slice(-40);
+      localStorage.setItem(recentKey(catKey), JSON.stringify(next));
+    } catch { /* storage unavailable */ }
+  };
   const renderCategories = () => {
     const wrap = $("categories");
     wrap.innerHTML = "";
@@ -385,7 +653,7 @@
       const btn = document.createElement("button");
       btn.className = "cat-btn";
       btn.innerHTML = `<span>${c.label}</span><span>${c.questions.length} questions</span>`;
-      btn.addEventListener("click", () => startQuiz(key));
+      btn.addEventListener("click", () => showLevels(key));
       wrap.appendChild(btn);
     });
     // premium + church packs (server-gated)
@@ -419,9 +687,15 @@
     }
   };
 
-  const startQuiz = (catKey) => {
+  const startQuiz = (catKey, level) => {
     const bank = CATEGORIES[catKey].questions;
-    const picks = shuffle(bank).slice(0, 10).map(([q, options, a]) => ({ q, options, a, cat: catKey }));
+    const pool = level === "mixed" ? bank : bank.filter((q) => q[3] === level);
+    // avoid repeating the last set played in this category when possible
+    const recent = new Set(recentPlayed(catKey));
+    let fresh = shuffle(pool.filter((q) => !recent.has(q[0])));
+    if (fresh.length < 10) fresh = fresh.concat(shuffle(pool.filter((q) => recent.has(q[0]))));
+    const picks = fresh.slice(0, 10).map(([q, options, a, lvl]) => ({ q, options, a, cat: catKey, lvl }));
+    markPlayed(catKey, picks);
     quiz = { questions: picks, idx: 0, score: 0, correct: 0, streak: 0, bestStreak: 0, timer: null, timeLeft: 0 };
     show("quiz");
     renderQuestion();
@@ -431,7 +705,7 @@
     const q = quiz.questions[quiz.idx];
     $("qProgress").textContent = `Question ${quiz.idx + 1} of ${quiz.questions.length}`;
     $("qStreak").textContent = `🔥 Streak ${quiz.streak}`;
-    $("qCategory").textContent = CATEGORIES[q.cat].label;
+    $("qCategory").textContent = CATEGORIES[q.cat].label + (q.lvl ? ` · ${LEVELS[q.lvl]}` : "");
     $("qText").textContent = q.q;
     const opts = $("qOptions");
     opts.innerHTML = "";
@@ -462,6 +736,8 @@
 
   const answer = (chosen, btn, opts) => {
     clearInterval(quiz.timer);
+    // release any stuck tap/hover focus so the highlight never carries into the next question
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const q = quiz.questions[quiz.idx];
     const right = chosen === q.a;
     const all = [...opts.children];
@@ -480,7 +756,10 @@
     setTimeout(() => {
       quiz.idx += 1;
       if (quiz.idx >= quiz.questions.length) endQuiz();
-      else renderQuestion();
+      else {
+        opts.querySelectorAll(".opt").forEach((b) => b.classList.remove("correct", "wrong"));
+        renderQuestion();
+      }
     }, right ? 700 : 1400);
   };
 
@@ -503,8 +782,71 @@
   };
 
   // ---------- Scramble ----------
-  const startScramble = () => {
-    scramble = { words: shuffle(SCRAMBLE_WORDS).slice(0, 10), idx: 0, score: 0, letters: [], guess: "", hintUsed: false, busy: false };
+  const SCRAMBLE_EXTRA = [
+    ["GRACE", "God's unearned favour", 1],
+    ["FAITH", "The substance of things hoped for", 1],
+    ["HOPE", "An anchor for the soul", 1],
+    ["LOVE", "The greatest of these", 1],
+    ["PEACE", "What Jesus leaves with us", 1],
+    ["CROSS", "Where Jesus died", 1],
+    ["MIRACLE", "A supernatural work of God", 2],
+    ["PRAYER", "Talking with God", 2],
+    ["PRAISE", "Singing God's goodness", 2],
+    ["HEAVEN", "Where God dwells", 2],
+    ["GLORY", "God's radiant majesty", 2],
+    ["SAVIOR", "What Jesus is to us", 2],
+    ["APOSTLE", "One sent out", 3],
+    ["BAPTISM", "The sign of new life", 3],
+    ["COVENANT", "A sacred promise", 3],
+    ["DISCIPLE", "A follower of Jesus", 3],
+    ["GOSPEL", "The good news", 2],
+    ["HOLINESS", "Being set apart for God", 3],
+    ["MERCY", "Not getting what we deserve", 2],
+    ["PROPHECY", "A word from God about the future", 3],
+    ["SALVATION", "Being saved through Christ", 3],
+    ["SANCTIFY", "To make holy", 3],
+    ["SHEPHERD", "What the Lord is to us in Psalm 23", 3],
+    ["WORSHIP", "Giving God all the glory", 2],
+    ["BETHEL", "House of God", 3],
+    ["EMMANUEL", "God with us", 3],
+    ["JEREMIAH", "The weeping prophet", 3],
+    ["MESSIAH", "The Anointed One", 3],
+    ["PHILIPPI", "The church Paul planted with Lydia", 4],
+    ["TABERNACLE", "Israel's tent of meeting", 4],
+  ];
+  const SCRAMBLE_ALL = SCRAMBLE_WORDS.concat(SCRAMBLE_EXTRA).map(([w, h, lvl]) =>
+    [w, h, lvl || (w.length <= 4 ? 1 : w.length <= 6 ? 2 : w.length <= 7 ? 3 : 4)]);
+  const scrambleLevelCounts = () => {
+    const counts = { mixed: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+    SCRAMBLE_ALL.forEach(([, , lvl]) => { counts[lvl]++; counts.mixed++; });
+    return counts;
+  };
+  const showScrambleLevels = () => {
+    $("lvlEyebrow").textContent = "Word Scramble";
+    $("lvlTitle").textContent = "Choose your level";
+    const counts = scrambleLevelCounts();
+    const wrap = $("lvlList");
+    wrap.innerHTML = "";
+    [["mixed", "Mixed", "A blend of every level"], [1, "Easy", "Short, familiar words"], [2, "Regular", "The classic challenge"], [3, "Intermediate", "Longer words"], [4, "Hard", "The deep ones"]].forEach(([val, name, sub]) => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn";
+      btn.innerHTML = `<span><b>${name}</b><br><span class="mode-sub">${sub}</span></span><span>${counts[val]} words</span>`;
+      btn.addEventListener("click", () => startScramble(val));
+      wrap.appendChild(btn);
+    });
+    show("levels");
+  };
+  const startScramble = (level) => {
+    const pool = level === "mixed" ? SCRAMBLE_ALL : SCRAMBLE_ALL.filter(([, , lvl]) => lvl === level);
+    // avoid repeating the last words played
+    let recentWords = [];
+    try { recentWords = JSON.parse(localStorage.getItem("deeper_recent_scramble") || "[]"); } catch { }
+    const recentSet = new Set(recentWords);
+    let fresh = shuffle(pool.filter(([w]) => !recentSet.has(w)));
+    if (fresh.length < 10) fresh = fresh.concat(shuffle(pool.filter(([w]) => recentSet.has(w))));
+    const words = fresh.slice(0, 10).map(([w, h]) => [w, h]);
+    try { localStorage.setItem("deeper_recent_scramble", JSON.stringify(recentWords.concat(words.map(([w]) => w)).slice(-40))); } catch { }
+    scramble = { words, idx: 0, score: 0, letters: [], guess: "", hintUsed: false, busy: false };
     show("scramble");
     renderScramble();
   };
@@ -645,8 +987,11 @@
   });
   $("vShare").addEventListener("click", () => {
     const out = `${$("vText").textContent} — ${$("vRef").textContent}`;
+    const shareData = { title: "Deeper — Verse of the Day", text: `${out}\n\nPlay Deeper — dive deeper into the consciousness of God's word: ${APP_LINK}` };
     if (navigator.share) {
-      navigator.share({ text: out }).catch(() => {});
+      navigator.share(shareData).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(`${out}\n${APP_LINK}`).then(() => { $("vCopyOk").textContent = "Copied with the Deeper link ✓"; });
     } else {
       $("vCopyOk").textContent = "Share not supported here. Use Copy instead.";
     }
@@ -705,7 +1050,10 @@
   $("gBankPick").addEventListener("change", (e) => {
     const key = e.target.value;
     if (!key) return;
-    const picks = shuffle(CATEGORIES[key].questions).slice(0, 5).map(([q, options, a]) => ({ q, options, a }));
+    const lvl = $("gLevelPick").value;
+    let pool = CATEGORIES[key].questions;
+    if (lvl !== "mixed") pool = pool.filter((q) => q[3] === Number(lvl));
+    const picks = shuffle(pool).slice(0, 5).map(([q, options, a]) => ({ q, options, a }));
     group.questions = group.questions.concat(picks);
     e.target.value = "";
     renderGList();
@@ -945,6 +1293,17 @@
     $("aMsg").textContent = "Sign in to play. Your scores and stats are saved to your account.";
   };
 
+  // show/hide password eyes
+  document.querySelectorAll(".pw-eye").forEach((eye) => {
+    eye.addEventListener("click", () => {
+      const input = $(eye.dataset.target);
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      eye.textContent = show ? "🙈" : "👁";
+      eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  });
+
   // auth screen handlers
   $("aTabLogin").addEventListener("click", () => {
     $("aTabLogin").classList.add("active"); $("aTabRegister").classList.remove("active");
@@ -1157,7 +1516,7 @@
       const mode = btn.dataset.mode;
       const go = () => {
         if (mode === "quiz") { renderCategories(); show("pick"); }
-        else if (mode === "scramble") { startScramble(); }
+        else if (mode === "scramble") { showScrambleLevels(); }
         else if (mode === "verse") { showVerse(); }
         else if (mode === "group") { show("group"); }
       };
