@@ -118,7 +118,10 @@ tr:hover td { background: rgba(212,175,55,0.04); }
     <h1 style="margin-top:8px">Owner Dashboard</h1>
     <p class="sub">Restricted. Sign in with the owner account.</p>
     <input id="gEmail" type="email" placeholder="Email" autocomplete="username" />
-    <input id="gPass" type="password" placeholder="Password" autocomplete="current-password" />
+    <div style="position:relative">
+      <input id="gPass" type="password" placeholder="Password" autocomplete="current-password" style="padding-right:46px" />
+      <button type="button" id="gEye" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;font-size:18px;padding:8px">👁</button>
+    </div>
     <button class="btn" id="gBtn">Sign in</button>
     <div class="err" id="gErr"></div>
   </div>
@@ -306,6 +309,11 @@ $("gBtn").addEventListener("click", async () => {
   } catch (e) { $("gErr").textContent = e.message; }
 });
 $("gPass").addEventListener("keydown", (e) => { if (e.key === "Enter") $("gBtn").click(); });
+$("gEye").addEventListener("click", () => {
+  const show = $("gPass").type === "password";
+  $("gPass").type = show ? "text" : "password";
+  $("gEye").textContent = show ? "🙈" : "👁";
+});
 $("refresh").addEventListener("click", () => load().catch((e) => alert(e.message)));
 $("logout").addEventListener("click", () => {
   token = null;
