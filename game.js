@@ -320,7 +320,7 @@
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
     scramble: $("scramble"), result: $("result"),
     verse: $("verse"), group: $("group"), room: $("room"),
-    auth: $("auth"), profile: $("profile"),
+    auth: $("auth"), profile: $("profile"), pricing: $("pricing"),
   };
   const show = (name) => {
     Object.values(screens).forEach((s) => s.classList.add("hidden"));
@@ -372,6 +372,12 @@
   });
 
   // ---------- Quiz ----------
+  const premiumState = { packs: [], churchPack: null, plan: 'free' };
+  const loadPacks = async () => {
+    if (!authToken) return;
+    try { premiumState.plan = 'free'; const d = await api('/packs'); Object.assign(premiumState, d); }
+    catch (e) { /* offline / not signed in */ }
+  };
   const renderCategories = () => {
     const wrap = $("categories");
     wrap.innerHTML = "";
@@ -382,6 +388,35 @@
       btn.addEventListener("click", () => startQuiz(key));
       wrap.appendChild(btn);
     });
+    // premium + church packs (server-gated)
+    if (authToken) {
+      premiumState.packs.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (p.locked ? " locked" : "");
+        btn.innerHTML = `<span>${p.locked ? "🔒" : "✨"} ${p.title}</span><span>${p.count} questions</span>`;
+        btn.addEventListener("click", () => p.locked ? show("pricing") : startPremium(p.key));
+        wrap.appendChild(btn);
+      });
+      if (premiumState.churchPack) {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn";
+        btn.innerHTML = `<span>⛪ ${premiumState.churchPack.title}</span><span>${premiumState.churchPack.count} questions</span>`;
+        btn.addEventListener("click", () => startPremium("church"));
+        wrap.appendChild(btn);
+      }
+    }
+  };
+  const startPremium = async (key) => {
+    try {
+      const d = await api(`/packs/${key}/questions`);
+      const picks = shuffle(d.questions).slice(0, 10).map(([q, options, a]) => ({ q, options, a, cat: key }));
+      if (!picks.length) { alert("No questions in this pack yet."); return; }
+      quiz.questions = picks;
+      quiz.idx = 0; quiz.score = 0; quiz.correct = 0; quiz.streak = 0; quiz.bestStreak = 0; quiz.mode = key;
+      show("quiz"); renderQ();
+    } catch (e) {
+      if (e.status === 403) { show("pricing"); } else { alert(e.message); }
+    }
   };
 
   const startQuiz = (catKey) => {
@@ -462,6 +497,7 @@
     $("rScore").textContent = String(quiz.score);
     $("rCorrect").textContent = `${quiz.correct}/${quiz.questions.length}`;
     $("rStreak").textContent = String(quiz.bestStreak);
+    $("rAd").classList.toggle("hidden", premiumState.plan !== "free");
     $("rAgain").onclick = () => show("pick");
     show("result");
   };
@@ -564,6 +600,7 @@
     $("rScore").textContent = String(scramble.score);
     $("rCorrect").textContent = `${scramble.words.length} words`;
     $("rStreak").textContent = "—";
+    $("rAd").classList.toggle("hidden", premiumState.plan !== "free");
     $("rAgain").onclick = () => startScramble();
     show("result");
   };
@@ -974,6 +1011,45 @@
       $("pGames").textContent = String(me.stats.games);
       const bestVals = Object.values(me.stats.best || {});
       $("pBest").textContent = bestVals.length ? String(Math.max(...bestVals)) : "—";
+      const plan = me.user.plan || "free";
+      const planLabel = plan === "free" ? "Free plan" : plan === "church_monthly" ? "Church plan" : "Premium";
+      const exp = me.user.plan_expires_at ? ` until ${new Date(me.user.plan_expires_at).toLocaleDateString()}` : "";
+      $("pPlan").innerHTML = `<span><b>${planLabel}</b>${exp}</span>`;
+      $("pUpgrade").style.display = plan === "free" ? "" : "none";
+      if (me.church) {
+        const c = me.church;
+        $("pChurch").innerHTML = `<p class="q-cat">YOUR CHURCH</p>
+          <span><b>${c.name}</b> · ${c.members} members · ${c.games} games</span>
+          ${c.is_admin ? `<span>Invite code: <b>${c.code}</b> — share with members to join.</span>
+          <input id="cQ" placeholder="Your question" /><input id="cO1" placeholder="Option 1" /><input id="cO2" placeholder="Option 2" /><input id="cO3" placeholder="Option 3" /><input id="cO4" placeholder="Option 4" /><input id="cA" placeholder="Correct option 1-4" />
+          <button id="cAddBtn" class="gold-btn">Add question to church pack</button>
+          <button id="cDelBtn" class="ghost-btn">Remove last question</button>` : `<span>Joined via code <b>${c.code}</b></span>`}`;
+        $("pChurch").classList.remove("hidden");
+        if (c.is_admin) {
+          $("cAddBtn").addEventListener("click", async () => {
+            const options = [$("cO1").value, $("cO2").value, $("cO3").value, $("cO4").value];
+            const answer = Number($("cA").value) - 1;
+            try {
+              await api("/church/questions", { method: "POST", body: JSON.stringify({ question: $("cQ").value, options, answer }) });
+              alert("Question added to your church pack ✅");
+              openProfile();
+            } catch (e) { alert(e.message); }
+          });
+          $("cDelBtn").addEventListener("click", async () => {
+            try {
+              const d = await api("/packs/church/questions");
+              const list = d.questions;
+              if (!list.length) { alert("No questions yet."); return; }
+              const ids = await api("/packs/church/ids");
+              await api(`/church/questions/${ids[ids.length - 1]}`, { method: "DELETE" });
+              alert("Last question removed.");
+              openProfile();
+            } catch (e) { alert(e.message); }
+          });
+        }
+      } else {
+        $("pChurch").classList.add("hidden");
+      }
       const s = await api("/stats");
       const labels = { quiz: "Quiz games", scramble: "Scramble games", group_hosted: "Group games hosted", group_played: "Group games played" };
       const rows = Object.entries(s.by_mode || {}).map(([k, v]) => `${labels[k] || k}: ${v}`);
@@ -996,11 +1072,60 @@
     boot();
   });
 
+  // ---- plan / pricing / paystack ----
+  $("pUpgrade").addEventListener("click", () => show("pricing"));
+  $("cJoinBtn").addEventListener("click", async () => {
+    try {
+      await api("/church/join", { method: "POST", body: JSON.stringify({ code: $("cCode").value }) });
+      alert("Joined! Your church pack is now in the quiz categories.");
+      openProfile();
+    } catch (e) { alert(e.message); }
+  });
+  const buyPlan = async (planKey) => {
+    $("priceMsg").textContent = "Starting payment…";
+    try {
+      const d = await api("/checkout", { method: "POST", body: JSON.stringify({ plan: planKey, church_name: $("cName").value || null }) });
+      window.location.href = d.authorization_url;
+    } catch (e) {
+      if (e.status === 503 && e.data?.demo) {
+        // payments not configured yet: demo activate so the flow can be tested
+        const ok = confirm("Paystack keys are not configured yet. Activate a DEMO plan to test the flow?");
+        if (!ok) { $("priceMsg").textContent = ""; return; }
+        try {
+          await api("/demo-activate", { method: "POST", body: JSON.stringify({ plan: planKey, church_name: $("cName").value || null }) });
+          alert("Demo plan activated ✅ (no real payment)");
+          openProfile();
+        } catch (e2) { $("priceMsg").textContent = e2.message; }
+      } else {
+        $("priceMsg").textContent = e.message;
+      }
+    }
+  };
+  document.querySelectorAll("[data-plan]").forEach((b) => b.addEventListener("click", () => buyPlan(b.dataset.plan)));
+  // payment return (#paid=REFERENCE)
+  const paidFromHash = async () => {
+    const m = location.hash.match(/paid=([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname);
+    try {
+      const d = await api(`/paystack/verify?reference=${m[1]}`);
+      show("profile");
+      openProfile();
+      alert(`Payment confirmed ✅ Your ${d.plan} plan is active.`);
+    } catch (e) {
+      show("profile");
+      openProfile();
+      alert("We could not confirm the payment yet: " + e.message);
+    }
+  };
+
   // boot: verify link first, then auth gate
   const boot = async () => {
     await verifyFromHash();
+    await paidFromHash();
     if (authToken) {
       flushQueue();
+      loadPacks();
       show("home");
       renderHome();
     } else {
