@@ -1,5 +1,5 @@
 // Deeper service worker: cache the app shell for offline play
-const CACHE = "deeper-v5";
+const CACHE = "deeper-v6";
 const SHELL = [
   ".",
   "index.html",
