@@ -98,6 +98,42 @@
         ["What does 'Emmanuel' mean?", ["God is great", "God with us", "King of peace", "Light of the world"], 1],
       ],
     },
+    deep: {
+      label: "Deep Waters (hard)",
+      questions: [
+        ["Which council settled the question of circumcision for Gentile believers?", ["The Council of Nicea", "The Jerusalem Council", "The Council of Chalcedon", "The Council of Rome"], 1],
+        ["Melchizedek, who blessed Abram, was king of which city?", ["Jerusalem", "Salem", "Hebron", "Sodom"], 1],
+        ["Which book calls Jesus 'the exact representation of his being'?", ["Romans", "Colossians", "Hebrews", "Revelation"], 2],
+        ["Which prophet declared that God 'is slow to anger and great in power'?", ["Joel", "Nahum", "Habakkuk", "Amos"], 1],
+        ["Who explained the scriptures to the Ethiopian eunuch on the desert road?", ["Peter", "Barnabas", "Philip", "Stephen"], 2],
+        ["Which book of the Bible never mentions God by name?", ["Song of Songs", "Esther", "Obadiah", "Philemon"], 1],
+        ["In Galatians, Paul opposed which apostle 'to his face' in Antioch?", ["James", "John", "Peter", "Barnabas"], 2],
+        ["Who was struck mute until his son John was born?", ["Zechariah", "Simeon", "Elizabeth", "Joseph"], 0],
+        ["Which king's dream of a great statue did Daniel interpret?", ["Belshazzar", "Darius", "Nebuchadnezzar", "Cyrus"], 2],
+        ["Who was Jethro, who advised Moses on delegation?", ["His brother", "His father-in-law", "His uncle", "A Midianite king"], 1],
+        ["'Behold, I make all things new' appears in which chapter?", ["Isaiah 65", "Revelation 21", "2 Corinthians 5", "Ezekiel 36"], 1],
+        ["The Urim and Thummim were used by whom to discern God's will?", ["The king", "The high priest", "The elders", "The scribes"], 1],
+        ["Which patriarch gave the blessing 'God Almighty bless you and make you fruitful' to Jacob?", ["Abraham", "Isaac", "Melchizedek", "Laban"], 1],
+      ],
+    },
+    maps: {
+      label: "Maps & Numbers (hard)",
+      questions: [
+        ["How many days did the twelve spies explore the land of Canaan?", ["Seven", "Twelve", "Forty", "Seventy"], 2],
+        ["In which city was the apostle Paul born, giving him Roman citizenship?", ["Rome", "Tarsus", "Antioch", "Ephesus"], 1],
+        ["How many books are in the New Testament?", ["22", "27", "29", "39"], 1],
+        ["On which sea did Jesus walk on the water?", ["The Dead Sea", "The Red Sea", "The Sea of Galilee", "The Mediterranean"], 2],
+        ["On which mountain did Elijah face the prophets of Baal?", ["Sinai", "Carmel", "Horeb", "Zion"], 1],
+        ["How many years did Jacob work for Laban in total?", ["Seven", "Ten", "Fourteen", "Twenty"], 2],
+        ["Which river did Naaman wash in seven times to be healed?", ["Euphrates", "Nile", "Jordan", "Tigris"], 2],
+        ["How many plagues struck Egypt?", ["Seven", "Nine", "Ten", "Twelve"], 2],
+        ["How many days and nights did rain fall in the great flood?", ["Seven", "Thirty", "Forty", "Fifty"], 2],
+        ["On which island was Paul shipwrecked?", ["Crete", "Cyprus", "Malta", "Sicily"], 2],
+        ["For how many pieces of silver was Joseph sold by his brothers?", ["Ten", "Twenty", "Thirty", "Fifty"], 1],
+        ["On which mountain did Moses receive the Ten Commandments?", ["Carmel", "Sinai", "Nebo", "Moriah"], 1],
+        ["How many years did Israel wander in the wilderness?", ["Thirty-eight", "Forty", "Forty-two", "Fifty"], 1],
+      ],
+    },
   };
 
   // ---------- Scramble bank ----------
@@ -128,11 +164,59 @@
     ["RESURRECT", "He is risen"],
   ];
 
+  // ---------- Live room server ----------
+  const LIVE_URL = "https://written-film-relationships-oakland.trycloudflare.com";
+
+  // ---------- Verse of the day ----------
+  const VERSES = [
+    ["Psalm 119:105", "Your word is a lamp to my feet and a light to my path."],
+    ["Psalm 23:1", "The Lord is my shepherd; I shall not want."],
+    ["Psalm 91:1", "He who dwells in the shelter of the Most High will rest in the shadow of the Almighty."],
+    ["Isaiah 40:31", "But those who hope in the Lord will renew their strength. They will soar on wings like eagles."],
+    ["Isaiah 65:17", "Behold, I will create new heavens and a new earth."],
+    ["Jeremiah 29:11", "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future."],
+    ["Habakkuk 3:19", "The Sovereign Lord is my strength; he makes my feet like the feet of a deer, he enables me to tread on the heights."],
+    ["Philippians 4:13", "I can do all things through Christ who strengthens me."],
+    ["Philippians 4:6-7", "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus."],
+    ["John 3:16", "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."],
+    ["Proverbs 3:5-6", "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."],
+    ["Isaiah 41:10", "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."],
+    ["Joshua 1:9", "Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."],
+    ["Romans 8:28", "And we know that in all things God works for the good of those who love him, who have been called according to his purpose."],
+    ["Psalm 46:1", "God is our refuge and strength, an ever-present help in trouble."],
+    ["Matthew 11:28", "Come to me, all you who are weary and burdened, and I will give you rest."],
+    ["Hebrews 11:1", "Now faith is confidence in what we hope for and assurance about what we do not see."],
+    ["Psalm 34:8", "Taste and see that the Lord is good; blessed is the one who takes refuge in him."],
+    ["Psalm 121:1-2", "I lift up my eyes to the mountains, where does my help come from? My help comes from the Lord, the Maker of heaven and earth."],
+    ["Micah 6:8", "He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God."],
+    ["Zephaniah 3:17", "The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing."],
+    ["Ephesians 2:8-9", "For it is by grace you have been saved, through faith, and this is not from yourselves, it is the gift of God."],
+    ["Colossians 3:23", "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters."],
+    ["2 Timothy 1:7", "For God has not given us a spirit of fear, but of power and of love and of a sound mind."],
+    ["James 1:5", "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you."],
+    ["1 Peter 5:7", "Cast all your anxiety on him because he cares for you."],
+    ["1 John 4:19", "We love because he first loved us."],
+    ["Revelation 21:4", "He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away."],
+    ["Psalm 37:4", "Take delight in the Lord, and he will give you the desires of your heart."],
+    ["Matthew 6:33", "But seek first his kingdom and his righteousness, and all these things will be given to you as well."],
+    ["John 14:6", "I am the way and the truth and the life. No one comes to the Father except through me."],
+    ["Romans 5:8", "But God demonstrates his own love for us in this: while we were still sinners, Christ died for us."],
+    ["2 Corinthians 5:17", "Therefore, if anyone is in Christ, the new creation has come: the old has gone, the new is here!"],
+    ["Psalm 139:14", "I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well."],
+    ["Numbers 6:24-26", "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace."],
+    ["Galatians 6:9", "Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up."],
+    ["Isaiah 53:5", "But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed."],
+    ["Psalm 27:1", "The Lord is my light and my salvation, whom shall I fear? The Lord is the stronghold of my life, of whom shall I be afraid?"],
+    ["Lamentations 3:22-23", "Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness."],
+    ["Psalm 118:24", "This is the day the Lord has made; let us rejoice and be glad in it."],
+  ];
+
   // ---------- DOM ----------
   const $ = (id) => document.getElementById(id);
   const screens = {
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
     scramble: $("scramble"), result: $("result"),
+    verse: $("verse"), group: $("group"), room: $("room"),
   };
   const show = (name) => {
     Object.values(screens).forEach((s) => s.classList.add("hidden"));
@@ -181,8 +265,11 @@
   const renderHome = () => { $("bestScore").textContent = bestScore() || "—"; };
   document.querySelectorAll(".mode-card").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.mode === "quiz") { renderCategories(); show("pick"); }
-      else { startScramble(); }
+      const mode = btn.dataset.mode;
+      if (mode === "quiz") { renderCategories(); show("pick"); }
+      else if (mode === "scramble") { startScramble(); }
+      else if (mode === "verse") { showVerse(); }
+      else if (mode === "group") { show("group"); }
     });
   });
   document.querySelectorAll(".back").forEach((b) => {
@@ -396,6 +483,270 @@
   // attach category to each question at load
   Object.entries(CATEGORIES).forEach(([key, c]) => {
     c.questions.forEach((q) => { q.cat = key; });
+  });
+
+  // ---------- Verse of the day ----------
+  const showVerse = () => {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const day = Math.floor((now - start) / 864e5);
+    const [ref, text] = VERSES[day % VERSES.length];
+    $("vDate").textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("vText").textContent = `“${text}”`;
+    $("vRef").textContent = ref;
+    $("vCopyOk").textContent = "";
+    show("verse");
+  };
+  $("vCopy").addEventListener("click", () => {
+    const out = `${$("vText").textContent} — ${$("vRef").textContent}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out).then(() => { $("vCopyOk").textContent = "Copied to clipboard ✓"; });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = out; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      $("vCopyOk").textContent = "Copied to clipboard ✓";
+    }
+  });
+  $("vShare").addEventListener("click", () => {
+    const out = `${$("vText").textContent} — ${$("vRef").textContent}`;
+    if (navigator.share) {
+      navigator.share({ text: out }).catch(() => {});
+    } else {
+      $("vCopyOk").textContent = "Share not supported here. Use Copy instead.";
+    }
+  });
+
+  // ---------- Group quiz (live) ----------
+  const group = { role: null, code: null, name: null, ws: null, questions: [], answered: false };
+  const renderGList = () => {
+    const wrap = $("gQList");
+    wrap.innerHTML = "";
+    if (group.questions.length === 0) {
+      wrap.innerHTML = '<p class="feedback">No questions yet. Add your own below, or pull 5 from a category.</p>';
+      return;
+    }
+    group.questions.forEach((q, i) => {
+      const el = document.createElement("div");
+      el.className = "g-q";
+      const optTxt = q.options.map((o, oi) => (oi === q.a ? `<b>${o}</b>` : o)).join(" · ");
+      el.innerHTML = `<span>${i + 1}. ${q.q}<br><span class="mode-sub">${optTxt}</span></span><button class="rm" data-i="${i}">✕</button>`;
+      el.querySelector(".rm").addEventListener("click", () => {
+        group.questions.splice(i, 1);
+        renderGList();
+      });
+      wrap.appendChild(el);
+    });
+  };
+  const renderGRadios = () => {
+    const wrap = $("gRadios");
+    wrap.innerHTML = "";
+    [0, 1, 2, 3].forEach((i) => {
+      const lab = document.createElement("label");
+      lab.innerHTML = `<input type="radio" name="gCorrect" value="${i}" ${i === 0 ? "checked" : ""}> Option ${i + 1}`;
+      wrap.appendChild(lab);
+    });
+  };
+  $("gHost").addEventListener("click", () => {
+    $("gHostPanel").classList.remove("hidden");
+    $("gJoinPanel").classList.add("hidden");
+    renderGList(); renderGRadios();
+  });
+  $("gJoin").addEventListener("click", () => {
+    $("gJoinPanel").classList.remove("hidden");
+    $("gHostPanel").classList.add("hidden");
+  });
+  $("gAddQ").addEventListener("click", () => {
+    const q = $("gQText").value.trim();
+    const opts = [...document.querySelectorAll(".g-opt")].map((i) => i.value.trim());
+    if (!q || opts.some((o) => !o)) { $("gErr").textContent = "Fill in the question and all four options."; return; }
+    const a = Number(document.querySelector('input[name="gCorrect"]:checked')?.value || 0);
+    group.questions.push({ q, options: opts, a });
+    $("gQText").value = "";
+    document.querySelectorAll(".g-opt").forEach((i) => { i.value = ""; });
+    $("gErr").textContent = "";
+    renderGList();
+  });
+  $("gBankPick").addEventListener("change", (e) => {
+    const key = e.target.value;
+    if (!key) return;
+    const picks = shuffle(CATEGORIES[key].questions).slice(0, 5).map(([q, options, a]) => ({ q, options, a }));
+    group.questions = group.questions.concat(picks);
+    e.target.value = "";
+    renderGList();
+  });
+  $("gCreate").addEventListener("click", async () => {
+    if (group.questions.length === 0) { $("gErr").textContent = "Add at least one question first."; return; }
+    $("gErr").textContent = "";
+    const name = $("gHostName").value.trim() || "Host";
+    try {
+      const res = await fetch(`${LIVE_URL}/create`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hostName: name, questions: group.questions }),
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || "Could not create room");
+      group.role = "host"; group.code = d.code; group.name = name;
+      enterRoom();
+    } catch (err) { $("gErr").textContent = err.message; }
+  });
+  $("gJoinBtn").addEventListener("click", () => {
+    const code = $("gJoinCode").value.trim().toUpperCase();
+    const name = $("gJoinName").value.trim();
+    if (!code || !name) { $("gJoinErr").textContent = "Enter the room code and your name."; return; }
+    group.role = "player"; group.code = code; group.name = name;
+    enterRoom();
+  });
+  const enterRoom = () => {
+    show("room");
+    $("rRoomCode").textContent = `Room ${group.code}`;
+    $("rStatus").textContent = "Connecting…";
+    const wsUrl = LIVE_URL.replace(/^https/, "wss") + `/room?code=${encodeURIComponent(group.code)}&name=${encodeURIComponent(group.name)}&role=${group.role}`;
+    let ws;
+    try { ws = new WebSocket(wsUrl); } catch (e) {
+      $("rStatus").textContent = "Live mode needs a modern browser with internet access.";
+      return;
+    }
+    group.ws = ws; group.answered = false;
+    ws.onopen = () => { $("rStatus").textContent = group.role === "host" ? "Lobby — share the code!" : "Connected ✓"; };
+    ws.onerror = () => { $("rStatus").textContent = "Connection problem. Check your internet."; };
+    ws.onclose = (ev) => {
+      if (ev.code === 4000) { alert("Room not found. Check the code with your host."); show("group"); }
+      else if (ev.code === 4001) { alert("That game has already started."); show("group"); }
+      else { show("home"); }
+    };
+    ws.onmessage = (raw) => {
+      const m = JSON.parse(raw.data);
+      if (m.t === "host-welcome") {
+        $("rLobby").classList.remove("hidden");
+        $("rPlay").classList.add("hidden");
+        $("rStatus").textContent = `You are the host · Room ${m.code}`;
+        $("rLobbyText").textContent = `${m.questions} question(s) ready. Share the code: ${m.code}`;
+        renderLobby(m.players);
+        $("rStart").classList.toggle("hidden", m.players.length === 0);
+      } else if (m.t === "joined") {
+        $("rStatus").textContent = `Joined ${m.hostName}'s game ✓`;
+        $("rLobby").classList.remove("hidden");
+        $("rPlay").classList.add("hidden");
+        $("rLobbyText").textContent = "You are in. Wait for the host to start.";
+        $("rStart").classList.add("hidden");
+      } else if (m.t === "state") {
+        if (group.role === "host") {
+          renderLobby(m.players);
+          $("rStart").classList.toggle("hidden", m.players.length === 0);
+          if (m.started) { $("rLobby").classList.add("hidden"); }
+        }
+      } else if (m.t === "q") {
+        $("rLobby").classList.add("hidden");
+        $("rPlay").classList.remove("hidden");
+        $("rResults").classList.add("hidden");
+        $("rEnd").classList.add("hidden");
+        $("rProgress").textContent = `Question ${m.i + 1} of ${m.total}`;
+        $("rQText").textContent = m.q;
+        group.answered = false;
+        $("rAnswered").textContent = group.role === "host" ? "" : "";
+        $("rWait").textContent = group.role === "host" ? "Players are answering…" : "Pick your answer!";
+        $("rWait").className = "feedback";
+        const wrap = $("rOptions");
+        wrap.innerHTML = "";
+        m.options.forEach((text, i) => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.textContent = text;
+          if (group.role === "player") {
+            b.addEventListener("click", () => {
+              if (group.answered) return;
+              group.answered = true;
+              wrap.querySelectorAll(".opt").forEach((x, xi) => { if (xi !== i) x.classList.add("r-opt-locked"); });
+              b.classList.add("correct");
+              $("rWait").textContent = "Answer locked in ✓";
+              group.ws.send(JSON.stringify({ t: "answer", choice: i }));
+            });
+          } else {
+            b.style.pointerEvents = "none";
+          }
+        });
+      } else if (m.t === "answered") {
+        $("rAnswered").textContent = `${m.total}/${m.players} answered`;
+      } else if (m.t === "results") {
+        $("rResults").classList.remove("hidden");
+        const q = group.questions.length ? null : null; // server sends correct + tally
+        const tallyWrap = $("rTally");
+        tallyWrap.innerHTML = "";
+        m.tally.forEach((n, i) => {
+          const el = document.createElement("div");
+          el.className = `g-q ${i === m.correct ? "" : "r-opt-locked"}`;
+          el.innerHTML = `<span>${i + 1}. ${n} answer(s) ${i === m.correct ? "✓ correct" : ""}</span>`;
+          tallyWrap.appendChild(el);
+        });
+        const stWrap = $("rStandings");
+        stWrap.innerHTML = "";
+        m.standings.forEach((p, i) => {
+          const el = document.createElement("div");
+          el.className = "g-q";
+          el.innerHTML = `<span><span class="rank-badge">${i + 1}.</span>${p.name} — ${p.score}</span>`;
+          stWrap.appendChild(el);
+        });
+        $("rNext").classList.toggle("hidden", group.role !== "host");
+        $("rNext").textContent = m.over ? "Finish game" : "Next question";
+        $("rWait").textContent = "";
+        if (m.over) {
+          $("rEnd").classList.remove("hidden");
+          $("rNext").classList.add("hidden");
+          const fin = $("rFinal");
+          fin.innerHTML = "";
+          m.standings.forEach((p, i) => {
+            const el = document.createElement("div");
+            el.className = "g-q";
+            el.innerHTML = `<span><span class="rank-badge">${i === 0 ? "🏆" : i + 1 + "."}</span>${p.name} — ${p.score}</span>`;
+            fin.appendChild(el);
+          });
+        }
+      } else if (m.t === "end") {
+        $("rResults").classList.add("hidden");
+        $("rEnd").classList.remove("hidden");
+        const fin = $("rFinal");
+        fin.innerHTML = "";
+        m.standings.forEach((p, i) => {
+          const el = document.createElement("div");
+          el.className = "g-q";
+          el.innerHTML = `<span><span class="rank-badge">${i === 0 ? "🏆" : i + 1 + "."}</span>${p.name} — ${p.score}</span>`;
+          fin.appendChild(el);
+        });
+      } else if (m.t === "host-left") {
+        alert("The host ended the game.");
+        show("home");
+      }
+    };
+  };
+  const renderLobby = (players) => {
+    const wrap = $("rPlayers");
+    wrap.innerHTML = "";
+    if (players.length === 0) {
+      wrap.innerHTML = '<p class="feedback">No players yet. Share the room code!</p>';
+      return;
+    }
+    players.forEach((p) => {
+      const el = document.createElement("div");
+      el.className = "g-q";
+      el.innerHTML = `<span>👤 ${p}</span>`;
+      wrap.appendChild(el);
+    });
+  };
+  $("rStart").addEventListener("click", () => {
+    group.ws && group.ws.send(JSON.stringify({ t: "start" }));
+  });
+  $("rNext").addEventListener("click", () => {
+    group.ws && group.ws.send(JSON.stringify({ t: "next" }));
+  });
+  $("rLeave").addEventListener("click", () => {
+    if (group.ws) group.ws.close();
+    show("home");
+  });
+  $("rAgain2").addEventListener("click", () => {
+    if (group.ws) group.ws.close();
+    show("home");
   });
 
   renderHome();
