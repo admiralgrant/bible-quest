@@ -233,15 +233,59 @@
     <button class="back" data-back="home">← Back</button>
     <p class="eyebrow">Deeper</p>
     <h2 id="pName">Your profile</h2>
+    <div id="pPlan" class="q-cat"></div>
     <div id="pMy" class="result-stats">
       <div class="stat"><b id="pGames">0</b><span>Games played</span></div>
       <div class="stat"><b id="pBest">—</b><span>Best score</span></div>
+    </div>
+    <div id="pChurch" class="auth-box"></div>
+    <button id="pUpgrade" class="gold-btn">Go Premium</button>
+    <div id="pChurchJoin" class="auth-box">
+      <input id="cCode" placeholder="Church invite code" />
+      <button id="cJoinBtn" class="gold-btn">Join my church</button>
     </div>
     <p class="q-cat">Everyone on Deeper</p>
     <div id="pGlobal" class="g-qlist"></div>
     <p class="q-cat">Leaderboard (most games)</p>
     <div id="pBoard" class="g-qlist"></div>
     <button id="pLogout" class="ghost-btn">Sign out</button>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="screen hidden">
+    <button class="back" data-back="profile">← Back</button>
+    <p class="eyebrow">Deeper Premium</p>
+    <h2>Go deeper</h2>
+    <p class="tagline">Unlock everything and power your church's quiz nights.</p>
+    <div id="priceMsg" class="q-cat"></div>
+    <div class="price-cards">
+      <div class="price-card">
+        <p class="q-cat">INDIVIDUAL</p>
+        <h3>Premium</h3>
+        <p class="price-line">₦500<span>/month</span></p>
+        <p class="price-line">₦4,000<span>/year</span></p>
+        <ul class="price-list">
+          <li>All premium packs (Doctrine, Church History, Original Languages)</li>
+          <li>Ad-free play</li>
+          <li>Support the mission</li>
+        </ul>
+        <button class="gold-btn" data-plan="premium_monthly">₦500 monthly</button>
+        <button class="gold-btn" data-plan="premium_yearly">₦4,000 yearly</button>
+      </div>
+      <div class="price-card">
+        <p class="q-cat">B2B — CHURCHES</p>
+        <h3>Church</h3>
+        <p class="price-line">₦10,000<span>/month</span></p>
+        <ul class="price-list">
+          <li>Private church pack: add your own questions</li>
+          <li>Invite code for members</li>
+          <li>Church stats: members + games played</li>
+          <li>Everything in Premium</li>
+        </ul>
+        <input id="cName" class="a-input" placeholder="Church name" />
+        <button class="gold-btn" data-plan="church_monthly">Get the Church plan</button>
+      </div>
+    </div>
   </section>
 
   <!-- RESULT -->
@@ -254,6 +298,7 @@
       <div class="stat"><b id="rCorrect">0</b><span>Correct</span></div>
       <div class="stat"><b id="rStreak">0</b><span>Best streak</span></div>
     </div>
+    <div id="rAd" class="ad-slot hidden"><span>Ad space — activating with AdMob · Go Premium to remove</span></div>
     <button id="rAgain" class="gold-btn">Play again</button>
     <button class="back" data-back="home">← Home</button>
   </section>
