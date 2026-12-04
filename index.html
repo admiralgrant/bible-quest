@@ -30,6 +30,16 @@
         <b>Word Scramble</b>
         <span class="mode-sub">Unscramble names and places of the Bible</span>
       </button>
+      <button class="mode-card" data-mode="verse">
+        <span class="mode-icon">📖</span>
+        <b>Verse of the Day</b>
+        <span class="mode-sub">A word for your day, shareable</span>
+      </button>
+      <button class="mode-card" data-mode="group">
+        <span class="mode-icon">👥</span>
+        <b>Group Quiz (live)</b>
+        <span class="mode-sub">Host a live game with your own questions, friends join by code</span>
+      </button>
     </div>
     <p class="best-line">Best quiz score: <b id="bestScore">—</b></p>
   </section>
@@ -71,6 +81,114 @@
       <button id="sSubmit" class="gold-btn">Check</button>
     </div>
     <p id="sFeedback" class="feedback"></p>
+  </section>
+
+  <!-- VERSE OF THE DAY -->
+  <section id="verse" class="screen hidden">
+    <button class="back" data-back="home">← Back</button>
+    <p class="eyebrow" id="vDate">Today</p>
+    <blockquote id="vText" class="verse-text"></blockquote>
+    <p id="vRef" class="v-ref"></p>
+    <div class="s-actions">
+      <button id="vCopy" class="ghost-btn">📋 Copy</button>
+      <button id="vShare" class="gold-btn">Share verse</button>
+    </div>
+    <p id="vCopyOk" class="feedback good"></p>
+  </section>
+
+  <!-- GROUP HUB -->
+  <section id="group" class="screen hidden">
+    <button class="back" data-back="home">← Back</button>
+    <p class="eyebrow">Live Group Quiz</p>
+    <h2>Play together, live</h2>
+    <p class="tagline">Host a game with questions from the Bible or your own custom questions. Friends join with a code and everyone answers in real time.</p>
+    <div class="mode-cards">
+      <button class="mode-card" id="gHost">
+        <span class="mode-icon">🎤</span>
+        <b>Host a game</b>
+        <span class="mode-sub">Build your question list and create a live room</span>
+      </button>
+      <button class="mode-card" id="gJoin">
+        <span class="mode-icon">🎟</span>
+        <b>Join a game</b>
+        <span class="mode-sub">Enter the room code and your name</span>
+      </button>
+    </div>
+    <div id="gHostPanel" class="hidden">
+      <p class="q-cat">Your questions</p>
+      <div id="gQList" class="g-qlist"></div>
+      <div class="g-add">
+        <input id="gQText" placeholder="Question (e.g. Who wrote most of the Psalms?)" />
+        <div id="gOpts">
+          <input class="g-opt" placeholder="Option 1" />
+          <input class="g-opt" placeholder="Option 2" />
+          <input class="g-opt" placeholder="Option 3" />
+          <input class="g-opt" placeholder="Option 4" />
+        </div>
+        <p class="q-cat">Mark the correct option</p>
+        <div id="gRadios"></div>
+        <div class="s-actions">
+          <button id="gAddQ" class="ghost-btn">+ Add question</button>
+          <select id="gBankPick" class="ghost-btn">
+            <option value="">Add 5 from a category…</option>
+            <option value="ot">Old Testament Stories</option>
+            <option value="psalms">Psalms & Wisdom</option>
+            <option value="prophets">Prophets & Promises</option>
+            <option value="jesus">The Life of Jesus</option>
+            <option value="nt">New Testament & Parables</option>
+            <option value="general">General Bible Knowledge</option>
+            <option value="deep">Deep Waters (hard)</option>
+            <option value="maps">Maps & Numbers (hard)</option>
+          </select>
+        </div>
+      </div>
+      <div class="s-actions">
+        <input id="gHostName" placeholder="Your name (optional)" />
+        <button id="gCreate" class="gold-btn">Create live room</button>
+      </div>
+      <p id="gErr" class="feedback bad"></p>
+    </div>
+    <div id="gJoinPanel" class="hidden">
+      <div class="s-actions">
+        <input id="gJoinCode" placeholder="Room code (e.g. K4PQ7)" maxlength="5" style="text-transform:uppercase" />
+        <input id="gJoinName" placeholder="Your name" maxlength="24" />
+        <button id="gJoinBtn" class="gold-btn">Join room</button>
+      </div>
+      <p id="gJoinErr" class="feedback bad"></p>
+    </div>
+  </section>
+
+  <!-- LIVE ROOM -->
+  <section id="room" class="screen hidden">
+    <div class="quiz-top">
+      <span id="rRoomCode" class="q-cat"></span>
+      <button id="rLeave" class="ghost-btn">Leave</button>
+    </div>
+    <h2 id="rStatus"></h2>
+    <div id="rLobby" class="hidden">
+      <p class="tagline" id="rLobbyText">Waiting for players…</p>
+      <div id="rPlayers" class="g-qlist"></div>
+      <button id="rStart" class="gold-btn hidden">Start game</button>
+    </div>
+    <div id="rPlay" class="hidden">
+      <div class="quiz-top">
+        <span id="rProgress"></span>
+        <span id="rAnswered" class="streak"></span>
+      </div>
+      <p id="rQText" class="r-q"></p>
+      <div id="rOptions" class="options"></div>
+      <p id="rWait" class="feedback"></p>
+      <div id="rResults" class="hidden">
+        <div id="rTally" class="g-qlist"></div>
+        <div id="rStandings" class="g-qlist"></div>
+        <button id="rNext" class="gold-btn hidden">Next question</button>
+      </div>
+      <div id="rEnd" class="hidden">
+        <h2 class="grade">Game over!</h2>
+        <div id="rFinal" class="g-qlist"></div>
+        <button id="rAgain2" class="gold-btn">Back home</button>
+      </div>
+    </div>
   </section>
 
   <!-- RESULT -->
