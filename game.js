@@ -972,10 +972,20 @@
   });
   $("aRegBtn").addEventListener("click", async () => {
     $("aMsg").textContent = "";
+    const email = $("aRegEmail").value.trim();
+    const password = $("aRegPassword").value;
     try {
-      await api("/auth/register", { method: "POST", body: JSON.stringify({ email: $("aRegEmail").value.trim(), password: $("aRegPassword").value }) });
-      $("aVerify").classList.remove("hidden");
-      $("aMsg").textContent = "Account created. Check your inbox for the verification link.";
+      const d = await api("/auth/register", { method: "POST", body: JSON.stringify({ email, password }) });
+      if (d.needs_verification) {
+        $("aVerify").classList.remove("hidden");
+        $("aMsg").textContent = "Account created. Check your inbox for the verification link.";
+        return;
+      }
+      // verification suspended: sign straight in
+      const login = await api("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+      setAuth(login.token, login.user);
+      $("aMsg").textContent = "";
+      boot();
     } catch (e) { $("aMsg").textContent = e.message; }
   });
   $("aResend").addEventListener("click", async () => {
