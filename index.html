@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bible Quest — Quiz & Word Game</title>
-<meta name="description" content="Bible Quest: a quiz and word game on the Word. Test your knowledge of scripture.">
+<title>Deeper — Quiz & Word Game</title>
+<meta name="description" content="Deeper: dive deeper into the consciousness of God's word as you relax and play. Quiz, word scramble, verse of the day and live group quizzes.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#120d24">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,11 +18,43 @@
 <div class="bg-glow" aria-hidden="true"></div>
 
 <main id="app">
+  <!-- AUTH -->
+  <section id="auth" class="screen">
+    <p class="eyebrow">Deeper</p>
+    <h1>Deeper</h1>
+    <p class="tagline">Dive deeper into the consciousness of God's word as you relax and play. Create an account and every game you play is remembered.</p>
+    <div id="authBox" class="auth-box">
+      <div class="dept-pills">
+        <button id="aTabLogin" class="pill active">Sign in</button>
+        <button id="aTabRegister" class="pill">Create account</button>
+      </div>
+      <div id="aLogin">
+        <input id="aEmail" type="email" placeholder="Email address" autocomplete="email" />
+        <input id="aPassword" type="password" placeholder="Password" autocomplete="current-password" />
+        <button id="aLoginBtn" class="gold-btn">Sign in</button>
+      </div>
+      <div id="aRegister" class="hidden">
+        <input id="aRegEmail" type="email" placeholder="Email address" autocomplete="email" />
+        <input id="aRegPassword" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" />
+        <button id="aRegBtn" class="gold-btn">Create account</button>
+      </div>
+      <p id="aMsg" class="feedback"></p>
+      <div id="aVerify" class="hidden">
+        <p class="tagline">We sent a verification link to your email. Click it, then sign in. Check spam if it's missing.</p>
+        <button id="aResend" class="ghost-btn">Resend verification email</button>
+      </div>
+    </div>
+    <div id="aStats" class="g-qlist"></div>
+  </section>
+
   <!-- HOME -->
-  <section id="home" class="screen">
-    <p class="eyebrow">A Game on the Word</p>
-    <h1>Bible Quest</h1>
-    <p class="tagline">Test your knowledge of scripture. Quiz your way through the stories, or untangle the scrambled names of the faith.</p>
+  <section id="home" class="screen hidden">
+    <div class="home-top">
+      <p class="eyebrow">Deeper</p>
+      <button id="hProfile" class="ghost-btn">👤 Profile</button>
+    </div>
+    <h1>Deeper</h1>
+    <p class="tagline">Dive deeper into the consciousness of God's word as you relax and play. Quiz, scramble, a verse for your day, and live games with friends.</p>
     <div class="mode-cards">
       <button class="mode-card" data-mode="quiz">
         <span class="mode-icon">✦</span>
@@ -192,6 +228,22 @@
     </div>
   </section>
 
+  <!-- PROFILE -->
+  <section id="profile" class="screen hidden">
+    <button class="back" data-back="home">← Back</button>
+    <p class="eyebrow">Deeper</p>
+    <h2 id="pName">Your profile</h2>
+    <div id="pMy" class="result-stats">
+      <div class="stat"><b id="pGames">0</b><span>Games played</span></div>
+      <div class="stat"><b id="pBest">—</b><span>Best score</span></div>
+    </div>
+    <p class="q-cat">Everyone on Deeper</p>
+    <div id="pGlobal" class="g-qlist"></div>
+    <p class="q-cat">Leaderboard (most games)</p>
+    <div id="pBoard" class="g-qlist"></div>
+    <button id="pLogout" class="ghost-btn">Sign out</button>
+  </section>
+
   <!-- RESULT -->
   <section id="result" class="screen hidden">
     <p class="eyebrow" id="rModeLabel">Quiz Complete</p>
@@ -207,7 +259,12 @@
   </section>
 </main>
 
-<footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105</footer>
+<footer>Deeper — “Your word is a lamp to my feet and a light to my path.” — Psalm 119:105</footer>
 <script src="game.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
 </body>
 </html>
