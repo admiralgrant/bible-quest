@@ -167,6 +167,109 @@
   // ---------- Live room server ----------
   const LIVE_URL = "https://written-film-relationships-oakland.trycloudflare.com";
 
+  // ---------- more questions (all categories grow) ----------
+  const MORE_QUESTIONS = {
+    ot: [
+      ["How many sons did Jacob have?", ["Ten", "Eleven", "Twelve", "Fourteen"], 2],
+      ["Who was Jacob's favorite son?", ["Judah", "Joseph", "Benjamin", "Reuben"], 1],
+      ["Who succeeded Moses and led Israel into the promised land?", ["Aaron", "Caleb", "Joshua", "Eleazar"], 2],
+      ["What was the first plague of Egypt?", ["Frogs", "Darkness", "Water turned to blood", "Locusts"], 2],
+      ["Who hid the two spies in Jericho?", ["Rahab", "Ruth", "Deborah", "Jael"], 0],
+      ["What did God use to speak to Balaam?", ["A burning bush", "A donkey", "A dream", "A dove"], 1],
+      ["Which woman judged Israel under a palm tree?", ["Deborah", "Esther", "Miriam", "Huldah"], 0],
+      ["Who was Ruth's mother-in-law?", ["Orpah", "Naomi", "Hannah", "Leah"], 1],
+      ["Who was the first king anointed by Samuel?", ["David", "Saul", "Solomon", "Ishbosheth"], 1],
+      ["Which of these was a son of Noah?", ["Japheth", "Cain", "Enoch", "Lamech"], 0],
+    ],
+    psalms: [
+      ["Psalm 100: 'Make a joyful noise unto the Lord, all ye…'", ["nations", "lands", "peoples", "angels"], 1],
+      ["'The heavens declare the glory of God' opens which Psalm?", ["Psalm 8", "Psalm 19", "Psalm 23", "Psalm 46"], 1],
+      ["David wrote Psalm 51 after which sin?", ["Numbering Israel", "His sin with Bathsheba", "Eating the showbread", "Fearing Goliath"], 1],
+      ["'As the deer pants for the water, so my soul pants for you' opens which Psalm?", ["Psalm 42", "Psalm 63", "Psalm 84", "Psalm 121"], 0],
+      ["'The earth is the Lord's, and everything in it' opens which Psalm?", ["Psalm 1", "Psalm 24", "Psalm 33", "Psalm 100"], 1],
+      ["Psalm 90 is attributed to whom?", ["David", "Moses", "Solomon", "Asaph"], 1],
+      ["'Be still, and know that I am God' is in which Psalm?", ["Psalm 23", "Psalm 46", "Psalm 91", "Psalm 119"], 1],
+      ["What is the shortest Psalm?", ["Psalm 117", "Psalm 119", "Psalm 131", "Psalm 150"], 0],
+      ["'Your word I have hidden in my heart' is in which Psalm?", ["Psalm 1", "Psalm 91", "Psalm 119", "Psalm 139"], 2],
+      ["'The fool says in his heart, there is no God' opens which Psalm?", ["Psalm 2", "Psalm 14", "Psalm 37", "Psalm 53"], 1],
+    ],
+    prophets: [
+      ["Which prophet saw a valley of dry bones come to life?", ["Isaiah", "Jeremiah", "Ezekiel", "Daniel"], 2],
+      ["Which prophet announced that God would send a messenger to prepare the way?", ["Malachi", "Micah", "Zechariah", "Joel"], 0],
+      ["Which prophetic book has the most chapters?", ["Jeremiah", "Isaiah", "Ezekiel", "Daniel"], 1],
+      ["Which prophet foretold that the Messiah would be born in Bethlehem?", ["Isaiah", "Micah", "Hosea", "Amos"], 1],
+      ["Who asked Elijah for a double portion of his spirit?", ["Elisha", "Gehazi", "A company of prophets", "Obadiah"], 0],
+      ["Which prophet saw a flying scroll?", ["Zechariah", "Haggai", "Obadiah", "Habakkuk"], 0],
+      ["Which prophet wrote at length about 'the day of the Lord'?", ["Amos", "Joel", "Jonah", "Nahum"], 1],
+      ["Which prophet foretold a new covenant written on people's hearts?", ["Isaiah", "Jeremiah", "Ezekiel", "Daniel"], 1],
+      ["Which prophet was told to eat a scroll that tasted like honey?", ["Ezekiel", "Jeremiah", "John", "Daniel"], 0],
+      ["Which prophet challenged the people to 'rebuild my house' after the exile?", ["Zechariah", "Haggai", "Malachi", "Nehemiah"], 1],
+    ],
+    jesus: [
+      ["At about what age did Jesus begin his public ministry?", ["Twenty", "Twenty-five", "Thirty", "Thirty-three"], 2],
+      ["Who came to see Jesus at night to ask about being born again?", ["Nicodemus", "Joseph of Arimathea", "Zacchaeus", "Bartimaeus"], 0],
+      ["Jesus said: 'I am the bread of…'", ["heaven", "life", "the world", "angels"], 1],
+      ["Jesus said: 'I am the good…'", ["shepherd", "teacher", "gate", "servant"], 0],
+      ["Jesus said: 'I am the true…'", ["light", "vine", "way", "door"], 1],
+      ["How many times did Jesus say we should forgive?", ["Seven times", "Seventy times", "Seventy times seven", "Without number, every time"], 2],
+      ["Who anointed Jesus' feet with expensive perfume in Bethany?", ["Martha", "Mary of Bethany", "Mary Magdalene", "Salome"], 1],
+      ["Which disciple walked on the water toward Jesus?", ["John", "Peter", "Andrew", "James"], 1],
+      ["How long did Jesus fast in the wilderness?", ["Seven days", "Twenty-one days", "Forty days", "Fifty days"], 2],
+      ["Who asked Pilate for Jesus' body and buried it in his own tomb?", ["Nicodemus", "Joseph of Arimathea", "Simon of Cyrene", "Cleopas"], 1],
+    ],
+    nt: [
+      ["Who was the first Gentile convert, baptized after Peter's vision?", ["Lydia", "Cornelius", "Sergius Paulus", "The Ethiopian eunuch"], 1],
+      ["Which Gospel writer was a physician?", ["Matthew", "Mark", "Luke", "John"], 2],
+      ["Which apostle was a tax collector before following Jesus?", ["Peter", "Matthew", "Thomas", "Philip"], 1],
+      ["Where were believers first called Christians?", ["Jerusalem", "Antioch", "Rome", "Corinth"], 1],
+      ["Who led the Philippian jailer to faith after an earthquake?", ["Peter and John", "Paul and Silas", "Barnabas and Mark", "Timothy and Titus"], 1],
+      ["What fell from Paul's eyes after Ananias prayed for him?", ["Darkness", "Scales", "Tears", "A veil"], 1],
+      ["Which couple lied to the Holy Spirit about their offering and fell dead?", ["Ananias and Sapphira", "Aquila and Priscilla", "Mary and Martha", "Zacharias and Elizabeth"], 0],
+      ["Which book comes right after Romans?", ["2 Corinthians", "1 Corinthians", "Galatians", "Ephesians"], 1],
+      ["How many New Testament letters are traditionally attributed to Paul?", ["Nine", "Eleven", "Thirteen", "Fifteen"], 2],
+      ["Who was chosen to replace Judas as an apostle?", ["Barnabas", "Matthias", "Silas", "Stephen"], 1],
+    ],
+    general: [
+      ["On which day of creation did God rest?", ["The sixth", "The seventh", "The first", "The last"], 1],
+      ["Who was the oldest man recorded in the Bible?", ["Adam", "Methuselah", "Noah", "Enoch"], 1],
+      ["What language was most of the New Testament written in?", ["Hebrew", "Aramaic", "Greek", "Latin"], 2],
+      ["What language was most of the Old Testament written in?", ["Hebrew", "Aramaic", "Greek", "Egyptian"], 0],
+      ["Who was the mother of John the Baptist?", ["Elizabeth", "Mary", "Anna", "Martha"], 0],
+      ["Which angel announced Jesus' birth to Mary?", ["Michael", "Gabriel", "Raphael", "Uriel"], 1],
+      ["Who was Abraham's son of promise?", ["Ishmael", "Isaac", "Jacob", "Lot"], 1],
+      ["Who was Isaac's wife?", ["Rachel", "Rebekah", "Leah", "Sarah"], 1],
+      ["How many times did Israel march around Jericho on the seventh day?", ["Three", "Five", "Seven", "Ten"], 2],
+      ["What did Jacob's name change to after wrestling with God?", ["Israel", "Judah", "Joseph", "Ephraim"], 0],
+    ],
+    deep: [
+      ["Who was the first person recorded in scripture as being murdered?", ["Cain", "Abel", "Lamech", "Seth"], 1],
+      ["'There is a time for everything' comes from which book?", ["Proverbs", "Ecclesiastes", "Job", "Song of Songs"], 1],
+      ["Who was the mother of King Solomon?", ["Abigail", "Bathsheba", "Michal", "Abishag"], 1],
+      ["Which king was struck with leprosy for burning incense in the temple?", ["Uzziah", "Hezekiah", "Manasseh", "Joash"], 0],
+      ["What does 'Golgotha' mean?", ["Hill of sacrifice", "Place of the Skull", "Mount of Olives", "Garden of tombs"], 1],
+      ["Which Gospel does NOT record the Sermon on the Mount?", ["Matthew", "Luke", "John", "Mark"], 2],
+      ["Which Gospel is the shortest?", ["Matthew", "Mark", "Luke", "John"], 1],
+      ["Jesus compared his being lifted up to which Old Testament object?", ["The bronze serpent", "The ark of the covenant", "The tabernacle", "The pillars of cloud"], 0],
+      ["Which tribe received no land inheritance because the Lord was their inheritance?", ["Judah", "Levi", "Benjamin", "Dan"], 1],
+      ["Caleb's daughter, who asked for springs of water, was named…", ["Achsah", "Abigail", "Adah", "Zipporah"], 0],
+    ],
+    maps: [
+      ["Which sea did the Israelites cross on dry ground?", ["The Dead Sea", "The Red Sea", "The Sea of Galilee", "The Mediterranean"], 1],
+      ["From which mountain did Moses view the promised land before he died?", ["Sinai", "Nebo", "Carmel", "Horeb"], 1],
+      ["In which city was Paul stoned and left for dead?", ["Derbe", "Lystra", "Iconium", "Philippi"], 1],
+      ["What was the capital of the northern kingdom of Israel?", ["Jerusalem", "Samaria", "Bethel", "Shechem"], 1],
+      ["How many rivers watered the Garden of Eden?", ["Two", "Three", "Four", "Five"], 2],
+      ["How many people were saved on Noah's ark?", ["Six", "Eight", "Ten", "Twelve"], 1],
+      ["How old was Methuselah when he died?", ["777", "888", "950", "969"], 3],
+      ["How many smooth stones did David pick from the brook?", ["Three", "Five", "Seven", "One"], 1],
+      ["About how tall was Goliath?", ["2 metres", "3 metres", "4 metres", "5 metres"], 1],
+      ["What was the capital of the southern kingdom of Judah?", ["Samaria", "Jerusalem", "Hebron", "Bethlehem"], 1],
+    ],
+  };
+  Object.entries(MORE_QUESTIONS).forEach(([key, list]) => {
+    CATEGORIES[key].questions = CATEGORIES[key].questions.concat(list);
+  });
+
   // ---------- Verse of the day ----------
   const VERSES = [
     ["Psalm 119:105", "Your word is a lamp to my feet and a light to my path."],
@@ -217,6 +320,7 @@
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
     scramble: $("scramble"), result: $("result"),
     verse: $("verse"), group: $("group"), room: $("room"),
+    auth: $("auth"), profile: $("profile"),
   };
   const show = (name) => {
     Object.values(screens).forEach((s) => s.classList.add("hidden"));
@@ -263,15 +367,6 @@
 
   // ---------- Home ----------
   const renderHome = () => { $("bestScore").textContent = bestScore() || "—"; };
-  document.querySelectorAll(".mode-card").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.mode;
-      if (mode === "quiz") { renderCategories(); show("pick"); }
-      else if (mode === "scramble") { startScramble(); }
-      else if (mode === "verse") { showVerse(); }
-      else if (mode === "group") { show("group"); }
-    });
-  });
   document.querySelectorAll(".back").forEach((b) => {
     b.addEventListener("click", () => show(b.dataset.back));
   });
@@ -356,6 +451,7 @@
 
   const endQuiz = () => {
     saveBest(quiz.score);
+    track("quiz", { mode: quiz.questions[0]?.cat || null, score: quiz.score, correct: quiz.correct, total: quiz.questions.length });
     soundWin();
     $("rModeLabel").textContent = "Quiz Complete";
     const pct = Math.round((quiz.correct / quiz.questions.length) * 100);
@@ -460,6 +556,7 @@
 
   const endScramble = () => {
     saveBest(Math.max(bestScore(), scramble.score));
+    track("scramble", { mode: "scramble", score: scramble.score, correct: scramble.idx, total: scramble.words.length });
     soundWin();
     $("rModeLabel").textContent = "Word Scramble Complete";
     $("rGrade").textContent = scramble.score >= 80 ? "Word Master!" : scramble.score >= 50 ? "Well done!" : "Keep practicing!";
@@ -750,5 +847,186 @@
     show("home");
   });
 
-  renderHome();
+  // ---------- accounts, stats and tracking ----------
+  const TOKEN_KEY = "deeper_token";
+  const USER_KEY = "deeper_user";
+  const QUEUE_KEY = "deeper_queue";
+  let authToken = localStorage.getItem(TOKEN_KEY) || null;
+  let authUser = (() => { try { return JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch { return null; } })();
+
+  const api = async (path, options = {}) => {
+    const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+    const res = await fetch(`${LIVE_URL}${path}`, { ...options, headers });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || "Request failed"), { status: res.status, data });
+    return data;
+  };
+
+  const queueEvent = (event) => {
+    try {
+      const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+      q.push({ ...event, queuedAt: Date.now() });
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+    } catch (e) { /* storage unavailable */ }
+    flushQueue();
+  };
+  const flushQueue = async () => {
+    if (!authToken || !navigator.onLine) return;
+    try {
+      const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+      if (!q.length) return;
+      const remaining = [];
+      for (const ev of q) {
+        try { await api("/events", { method: "POST", body: JSON.stringify(ev) }); }
+        catch { remaining.push(ev); }
+      }
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
+    } catch (e) { /* n/a */ }
+  };
+  window.addEventListener("online", flushQueue);
+
+  const track = (kind, extra = {}) => {
+    if (!authToken) return; // not signed in, nothing to attribute
+    queueEvent({ kind, ...extra });
+  };
+
+  const setAuth = (token, user) => {
+    authToken = token; authUser = user;
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  };
+  const clearAuth = () => {
+    authToken = null; authUser = null;
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+  };
+
+  const requireAuth = (next) => {
+    if (authToken) { next(); return; }
+    show("auth");
+    $("aMsg").textContent = "Sign in to play. Your scores and stats are saved to your account.";
+  };
+
+  // auth screen handlers
+  $("aTabLogin").addEventListener("click", () => {
+    $("aTabLogin").classList.add("active"); $("aTabRegister").classList.remove("active");
+    $("aLogin").classList.remove("hidden"); $("aRegister").classList.add("hidden");
+  });
+  $("aTabRegister").addEventListener("click", () => {
+    $("aTabRegister").classList.add("active"); $("aTabLogin").classList.remove("active");
+    $("aRegister").classList.remove("hidden"); $("aLogin").classList.add("hidden");
+  });
+  $("aLoginBtn").addEventListener("click", async () => {
+    $("aMsg").textContent = "";
+    try {
+      const d = await api("/auth/login", { method: "POST", body: JSON.stringify({ email: $("aEmail").value.trim(), password: $("aPassword").value }) });
+      setAuth(d.token, d.user);
+      $("aMsg").textContent = "";
+      boot();
+    } catch (e) {
+      if (e.status === 403 && e.data?.needs_verification) {
+        $("aVerify").classList.remove("hidden");
+        $("aMsg").textContent = "Verify your email first, then sign in.";
+      } else {
+        $("aMsg").textContent = e.message;
+      }
+    }
+  });
+  $("aRegBtn").addEventListener("click", async () => {
+    $("aMsg").textContent = "";
+    try {
+      await api("/auth/register", { method: "POST", body: JSON.stringify({ email: $("aRegEmail").value.trim(), password: $("aRegPassword").value }) });
+      $("aVerify").classList.remove("hidden");
+      $("aMsg").textContent = "Account created. Check your inbox for the verification link.";
+    } catch (e) { $("aMsg").textContent = e.message; }
+  });
+  $("aResend").addEventListener("click", async () => {
+    const email = ($("aEmail").value || $("aRegEmail").value).trim();
+    try {
+      const d = await api("/auth/resend", { method: "POST", body: JSON.stringify({ email }) });
+      $("aMsg").textContent = d.note || "Verification email sent again.";
+    } catch (e) { $("aMsg").textContent = e.message; }
+  });
+
+  // verification link landing (#verify=TOKEN)
+  const verifyFromHash = async () => {
+    const m = location.hash.match(/verify=([a-f0-9]+)/);
+    if (!m) return;
+    try {
+      const d = await api(`/auth/verify?token=${m[1]}`);
+      history.replaceState(null, "", location.pathname);
+      show("auth");
+      $("aMsg").textContent = `Email verified for ${d.email}. Sign in now ✓`;
+      $("aVerify").classList.add("hidden");
+    } catch (e) {
+      show("auth");
+      $("aMsg").textContent = e.message;
+    }
+  };
+
+  // profile
+  const openProfile = async () => {
+    show("profile");
+    try {
+      const me = await api("/me");
+      $("pName").textContent = me.user.email;
+      $("pGames").textContent = String(me.stats.games);
+      const bestVals = Object.values(me.stats.best || {});
+      $("pBest").textContent = bestVals.length ? String(Math.max(...bestVals)) : "—";
+      const s = await api("/stats");
+      const labels = { quiz: "Quiz games", scramble: "Scramble games", group_hosted: "Group games hosted", group_played: "Group games played" };
+      const rows = Object.entries(s.by_mode || {}).map(([k, v]) => `${labels[k] || k}: ${v}`);
+      $("pGlobal").innerHTML = rows.length
+        ? rows.map((r) => `<div class="g-q"><span>${r}</span></div>`).join("")
+        : '<div class="g-q"><span>No games yet. Be the first!</span></div>';
+      const lb = await api("/leaderboard");
+      $("pBoard").innerHTML = lb.board.length
+        ? lb.board.map((b, i) => `<div class="g-q"><span><span class="rank-badge">${i === 0 ? "🏆" : i + 1 + "."}</span>${b.email.split("@")[0]} — ${b.games} games</span></div>`).join("")
+        : '<div class="g-q"><span>Leaderboard fills as games are played.</span></div>';
+    } catch (e) {
+      $("pName").textContent = "Could not load profile";
+      $("pGlobal").innerHTML = "";
+      $("pBoard").innerHTML = "";
+    }
+  };
+  $("hProfile").addEventListener("click", openProfile);
+  $("pLogout").addEventListener("click", () => {
+    clearAuth();
+    boot();
+  });
+
+  // boot: verify link first, then auth gate
+  const boot = async () => {
+    await verifyFromHash();
+    if (authToken) {
+      flushQueue();
+      show("home");
+      renderHome();
+    } else {
+      show("auth");
+      try {
+        const s = await api("/stats");
+        const labels = { quiz: "quiz games", scramble: "scramble games", group_hosted: "group games" };
+        const rows = Object.entries(s.by_mode || {}).map(([k, v]) => `${v} ${labels[k] || k}`).join(" · ");
+        $("aStats").innerHTML = `<div class="g-q"><span><b>${s.users}</b> members · <b>${s.all_games}</b> games played all-time${rows ? " · " + rows : ""}</span></div>`;
+      } catch (e) { $("aStats").innerHTML = ""; }
+    }
+  };
+
+  // gate the mode cards behind sign-in
+  document.querySelectorAll(".mode-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.mode;
+      const go = () => {
+        if (mode === "quiz") { renderCategories(); show("pick"); }
+        else if (mode === "scramble") { startScramble(); }
+        else if (mode === "verse") { showVerse(); }
+        else if (mode === "group") { show("group"); }
+      };
+      if (!authToken) { requireAuth(go); } else { go(); }
+    });
+  });
+
+  boot();
 })();
