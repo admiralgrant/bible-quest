@@ -6,7 +6,16 @@
 <title>Deeper — Quiz & Word Game</title>
 <meta name="description" content="Deeper: dive deeper into the consciousness of God's word as you relax and play. Quiz, word scramble, verse of the day and live group quizzes.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#120d24">
+<meta name="theme-color" content="#0b0716">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deeper — Dive deeper into God's word">
+<meta property="og:description" content="Deeper: relax, play and dive deeper into the consciousness of God's word. Quiz, word scramble, verse of the day and live group quizzes.">
+<meta property="og:url" content="https://admiralgrant.github.io/bible-quest/">
+<meta property="og:image" content="https://admiralgrant.github.io/bible-quest/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deeper — Dive deeper into God's word">
+<meta name="twitter:description" content="Relax, play and dive deeper into the consciousness of God's word.">
+<meta name="twitter:image" content="https://admiralgrant.github.io/bible-quest/icon-512.png">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,12 +39,18 @@
       </div>
       <div id="aLogin">
         <input id="aEmail" type="email" placeholder="Email address" autocomplete="email" />
-        <input id="aPassword" type="password" placeholder="Password" autocomplete="current-password" />
+        <div class="pw-wrap">
+          <input id="aPassword" type="password" placeholder="Password" autocomplete="current-password" />
+          <button type="button" class="pw-eye" data-target="aPassword" aria-label="Show password">👁</button>
+        </div>
         <button id="aLoginBtn" class="gold-btn">Sign in</button>
       </div>
       <div id="aRegister" class="hidden">
         <input id="aRegEmail" type="email" placeholder="Email address" autocomplete="email" />
-        <input id="aRegPassword" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" />
+        <div class="pw-wrap">
+          <input id="aRegPassword" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" />
+          <button type="button" class="pw-eye" data-target="aRegPassword" aria-label="Show password">👁</button>
+        </div>
         <button id="aRegBtn" class="gold-btn">Create account</button>
       </div>
       <p id="aMsg" class="feedback"></p>
@@ -86,6 +101,15 @@
     <p class="eyebrow">Quiz</p>
     <h2>Pick a Category</h2>
     <div id="categories" class="cat-list"></div>
+  </section>
+
+  <!-- LEVEL PICKER -->
+  <section id="levels" class="screen hidden">
+    <button class="back" data-back="pick">← Back</button>
+    <p class="eyebrow" id="lvlEyebrow">Choose a level</p>
+    <h2 id="lvlTitle">Difficulty</h2>
+    <p class="tagline">Every game pulls 10 fresh questions from this level. Higher levels have more questions.</p>
+    <div id="lvlList" class="cat-list"></div>
   </section>
 
   <!-- QUIZ PLAY -->
@@ -177,6 +201,13 @@
             <option value="deep">Deep Waters (hard)</option>
             <option value="maps">Maps & Numbers (hard)</option>
           </select>
+          <select id="gLevelPick" class="ghost-btn">
+            <option value="mixed">Any level</option>
+            <option value="1">Easy</option>
+            <option value="2" selected>Regular</option>
+            <option value="3">Intermediate</option>
+            <option value="4">Hard</option>
+          </select>
         </div>
       </div>
       <div class="s-actions">
@@ -241,6 +272,8 @@
     <div id="pChurch" class="auth-box"></div>
     <button id="pUpgrade" class="gold-btn">Go Premium</button>
     <div id="pChurchJoin" class="auth-box">
+      <p class="q-cat">JOIN YOUR CHURCH</p>
+      <span class="mode-sub">A church code is a short invite code your church admin shares with members. Joining unlocks your church's own question pack, group games and church stats. Don't have a code? Ask your church admin.</span>
       <input id="cCode" placeholder="Church invite code" />
       <button id="cJoinBtn" class="gold-btn">Join my church</button>
     </div>
