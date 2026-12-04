@@ -1024,7 +1024,8 @@
       const plan = me.user.plan || "free";
       const planLabel = plan === "free" ? "Free plan" : plan === "church_monthly" ? "Church plan" : "Premium";
       const exp = me.user.plan_expires_at ? ` until ${new Date(me.user.plan_expires_at).toLocaleDateString()}` : "";
-      $("pPlan").innerHTML = `<span><b>${planLabel}</b>${exp}</span>`;
+      $("pPlan").innerHTML = `<span><b>${planLabel}</b>${exp}</span>` +
+        (me.user.email_verified ? "" : '<span><span class="warn-chip">Email not verified</span></span>');
       $("pUpgrade").style.display = plan === "free" ? "" : "none";
       $("pAdmin").classList.toggle("hidden", !me.user.is_admin);
       if (me.church) {
