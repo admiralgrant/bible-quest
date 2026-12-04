@@ -1016,6 +1016,7 @@
       const exp = me.user.plan_expires_at ? ` until ${new Date(me.user.plan_expires_at).toLocaleDateString()}` : "";
       $("pPlan").innerHTML = `<span><b>${planLabel}</b>${exp}</span>`;
       $("pUpgrade").style.display = plan === "free" ? "" : "none";
+      $("pAdmin").classList.toggle("hidden", !me.user.is_admin);
       if (me.church) {
         const c = me.church;
         $("pChurch").innerHTML = `<p class="q-cat">YOUR CHURCH</p>
