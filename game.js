@@ -378,6 +378,7 @@
   };
 
   const renderScramble = () => {
+    scramble.busy = false;
     scramble.hintUsed = false;
     scramble.guess = "";
     const [word, hint] = scramble.words[scramble.idx];
