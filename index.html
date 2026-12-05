@@ -46,6 +46,9 @@
         <button id="aLoginBtn" class="gold-btn">Sign in</button>
       </div>
       <div id="aRegister" class="hidden">
+        <input id="aFirstName" type="text" placeholder="First name" autocomplete="given-name" />
+        <input id="aMiddleName" type="text" placeholder="Middle name (optional)" autocomplete="additional-name" />
+        <input id="aLastName" type="text" placeholder="Last name" autocomplete="family-name" />
         <input id="aRegEmail" type="email" placeholder="Email address" autocomplete="email" />
         <div class="pw-wrap">
           <input id="aRegPassword" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" />
@@ -65,7 +68,10 @@
   <!-- HOME -->
   <section id="home" class="screen hidden">
     <div class="home-top">
-      <p class="eyebrow">Deeper</p>
+      <div>
+        <p class="eyebrow">Deeper</p>
+        <p id="hGreet" class="home-greet"></p>
+      </div>
       <button id="hProfile" class="ghost-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</button>
     </div>
     <h1>Deeper</h1>
@@ -220,6 +226,7 @@
       <div class="s-actions">
         <input id="gJoinCode" placeholder="Room code (e.g. K4PQ7)" maxlength="5" style="text-transform:uppercase" />
         <input id="gJoinName" placeholder="Your name" maxlength="24" />
+        <input id="gJoinAlias" placeholder="Pseudonym (optional — shown to players)" maxlength="24" />
         <button id="gJoinBtn" class="gold-btn">Join room</button>
       </div>
       <p id="gJoinErr" class="feedback bad"></p>
@@ -282,7 +289,35 @@
     <p class="q-cat">Leaderboard (most games)</p>
     <div id="pBoard" class="g-qlist"></div>
     <button id="pLogout" class="ghost-btn">Sign out</button>
+    <button id="pEdit" class="ghost-btn">Edit my profile</button>
     <a id="pAdmin" href="admin.html" target="_blank" rel="noopener" class="gold-btn hidden" style="text-align:center;text-decoration:none">Owner dashboard</a>
+  </section>
+
+  <!-- PROFILE COMPLETION -->
+  <section id="complete" class="screen hidden">
+    <p class="eyebrow">Welcome to Deeper</p>
+    <h2>Tell us a little about you</h2>
+    <p class="tagline">These help us make Deeper better for you. All optional — fill what you like.</p>
+    <div id="cForm" class="auth-box">
+      <input id="cPhone" placeholder="Phone / WhatsApp (optional)" />
+      <input id="cCountry" placeholder="Country (e.g. Nigeria)" />
+      <input id="cCity" placeholder="City (e.g. Lagos)" />
+      <input id="cChurch" placeholder="Your church (optional)" />
+      <input id="cReferral" placeholder="How did you hear about Deeper? (optional)" />
+      <select id="cLang">
+        <option value="">Preferred language (optional)</option>
+        <option value="English">English</option>
+        <option value="Yoruba">Yoruba</option>
+        <option value="Hausa">Hausa</option>
+        <option value="Igbo">Igbo</option>
+        <option value="Pidgin">Pidgin</option>
+      </select>
+      <input id="cPseudonym" placeholder="Pseudonym for public play (optional)" maxlength="24" />
+      <p class="mode-sub">Your pseudonym is what other players and public leaderboards see instead of your name.</p>
+      <button id="cSave" class="gold-btn">Save profile</button>
+      <button id="cSkip" class="ghost-btn">Skip for now</button>
+    </div>
+    <p id="cMsg" class="feedback good"></p>
   </section>
 
   <!-- PRICING -->
