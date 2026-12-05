@@ -1459,7 +1459,7 @@
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
     scramble: $("scramble"), result: $("result"),
     verse: $("verse"), group: $("group"), room: $("room"),
-    auth: $("auth"), profile: $("profile"), pricing: $("pricing"), levels: $("levels"),
+    auth: $("auth"), profile: $("profile"), pricing: $("pricing"), levels: $("levels"), complete: $("complete"),
   };
   const show = (name) => {
     Object.values(screens).forEach((s) => s.classList.add("hidden"));
@@ -2012,7 +2012,8 @@
   });
   $("gJoinBtn").addEventListener("click", () => {
     const code = $("gJoinCode").value.trim().toUpperCase();
-    const name = $("gJoinName").value.trim();
+    const alias = $("gJoinAlias").value.trim();
+    const name = alias || $("gJoinName").value.trim();
     if (!code || !name) { $("gJoinErr").textContent = "Enter the room code and your name."; return; }
     group.role = "player"; group.code = code; group.name = name;
     enterRoom();
@@ -2269,8 +2270,12 @@
     $("aMsg").textContent = "";
     const email = $("aRegEmail").value.trim();
     const password = $("aRegPassword").value;
+    const first_name = $("aFirstName").value.trim();
+    const middle_name = $("aMiddleName").value.trim();
+    const last_name = $("aLastName").value.trim();
+    if (!first_name || !last_name) { $("aMsg").textContent = "First name and last name are required."; return; }
     try {
-      const d = await api("/auth/register", { method: "POST", body: JSON.stringify({ email, password }) });
+      const d = await api("/auth/register", { method: "POST", body: JSON.stringify({ email, password, first_name, middle_name, last_name }) });
       if (d.needs_verification) {
         $("aVerify").classList.remove("hidden");
         $("aMsg").textContent = "Account created. Check your inbox for the verification link.";
@@ -2312,7 +2317,8 @@
     show("profile");
     try {
       const me = await api("/me");
-      $("pName").textContent = me.user.email;
+      const fullName = [me.user.first_name, me.user.last_name].filter(Boolean).join(" ");
+      $("pName").textContent = fullName || me.user.pseudonym || me.user.email;
       $("pGames").textContent = String(me.stats.games);
       const bestVals = Object.values(me.stats.best || {});
       $("pBest").textContent = bestVals.length ? String(Math.max(...bestVals)) : "—";
@@ -2365,7 +2371,7 @@
         : '<div class="g-q"><span>No games yet. Be the first!</span></div>';
       const lb = await api("/leaderboard");
       $("pBoard").innerHTML = lb.board.length
-        ? lb.board.map((b, i) => `<div class="g-q"><span><span class="rank-badge">${i === 0 ? IC("trophy", "ic-xs") : i + 1 + "."}</span>${b.email.split("@")[0]} — ${b.games} games</span></div>`).join("")
+        ? lb.board.map((b, i) => `<div class="g-q"><span><span class="rank-badge">${i === 0 ? IC("trophy", "ic-xs") : i + 1 + "."}</span>${b.name} — ${b.games} games</span></div>`).join("")
         : '<div class="g-q"><span>Leaderboard fills as games are played.</span></div>';
     } catch (e) {
       $("pName").textContent = "Could not load profile";
@@ -2377,6 +2383,23 @@
   $("pLogout").addEventListener("click", () => {
     clearAuth();
     boot();
+  });
+
+  // edit profile reopens the completion screen
+  $("pEdit").addEventListener("click", async () => {
+    try {
+      const me = await api("/me");
+      const u = me.user;
+      $("cPhone").value = u.phone || "";
+      $("cCountry").value = u.country || "";
+      $("cCity").value = u.city || "";
+      $("cChurch").value = u.church_name || "";
+      $("cReferral").value = u.referral_source || "";
+      $("cLang").value = u.preferred_language || "";
+      $("cPseudonym").value = u.pseudonym || "";
+      $("cMsg").textContent = "";
+      show("complete");
+    } catch (e) { alert(e.message); }
   });
 
   // ---- plan / pricing / paystack ----
@@ -2426,6 +2449,52 @@
     }
   };
 
+  // ---- greeting + profile completion ----
+  const greetTime = () => {
+    const h = new Date().getHours();
+    return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  };
+  const setGreeting = (me) => {
+    const name = me.user.first_name || me.user.pseudonym || "";
+    $("hGreet").textContent = name ? `${greetTime()}, ${name}` : `${greetTime()}, friend`;
+  };
+  const maybeCompleteProfile = (me) => {
+    // popup for users missing required names, or once for optional fields
+    const optionalMissing = !me.user.phone && !me.user.country && !me.user.city && !me.user.church_name && !me.user.referral_source && !me.user.pseudonym;
+    const needsPrompt = !me.user.first_name || !me.user.last_name || optionalMissing;
+    if (!needsPrompt) return;
+    try { if (localStorage.getItem("deeper_profile_skipped")) return; } catch { }
+    const u = me.user;
+    $("cPhone").value = u.phone || "";
+    $("cCountry").value = u.country || "";
+    $("cCity").value = u.city || "";
+    $("cChurch").value = u.church_name || "";
+    $("cReferral").value = u.referral_source || "";
+    $("cLang").value = u.preferred_language || "";
+    $("cPseudonym").value = u.pseudonym || "";
+    $("cMsg").textContent = "";
+    show("complete");
+  };
+  $("cSkip").addEventListener("click", () => {
+    try { localStorage.setItem("deeper_profile_skipped", "1"); } catch { }
+    show("home");
+    renderHome();
+  });
+  $("cSave").addEventListener("click", async () => {
+    $("cMsg").textContent = "";
+    try {
+      const d = await api("/profile", { method: "POST", body: JSON.stringify({
+        phone: $("cPhone").value, country: $("cCountry").value, city: $("cCity").value,
+        church_name: $("cChurch").value, referral_source: $("cReferral").value,
+        preferred_language: $("cLang").value, pseudonym: $("cPseudonym").value,
+      }) });
+      const me = await api("/me");
+      setGreeting(me);
+      $("cMsg").textContent = "Saved ✓ Welcome to Deeper!";
+      setTimeout(() => { show("home"); renderHome(); }, 700);
+    } catch (e) { $("cMsg").textContent = e.message; $("cMsg").className = "feedback bad"; }
+  });
+
   // boot: verify link first, then auth gate
   const boot = async () => {
     await verifyFromHash();
@@ -2433,8 +2502,14 @@
     if (authToken) {
       flushQueue();
       loadPacks();
+      let me = null;
+      try { me = await api("/me"); } catch (e) { /* offline */ }
       show("home");
       renderHome();
+      if (me) {
+        setGreeting(me);
+        maybeCompleteProfile(me);
+      }
     } else {
       show("auth");
       try {
