@@ -297,8 +297,11 @@
   <section id="complete" class="screen hidden">
     <p class="eyebrow">Welcome to Deeper</p>
     <h2>Tell us a little about you</h2>
-    <p class="tagline">These help us make Deeper better for you. All optional — fill what you like.</p>
+    <p class="tagline">First name and last name are required — everything else is optional.</p>
     <div id="cForm" class="auth-box">
+      <input id="cFirst" placeholder="First name" autocomplete="given-name" />
+      <input id="cMiddle" placeholder="Middle name (optional)" autocomplete="additional-name" />
+      <input id="cLast" placeholder="Last name" autocomplete="family-name" />
       <input id="cPhone" placeholder="Phone / WhatsApp (optional)" />
       <input id="cCountry" placeholder="Country (e.g. Nigeria)" />
       <input id="cCity" placeholder="City (e.g. Lagos)" />
@@ -312,8 +315,6 @@
         <option value="Igbo">Igbo</option>
         <option value="Pidgin">Pidgin</option>
       </select>
-      <input id="cPseudonym" placeholder="Pseudonym for public play (optional)" maxlength="24" />
-      <p class="mode-sub">Your pseudonym is what other players and public leaderboards see instead of your name.</p>
       <button id="cSave" class="gold-btn">Save profile</button>
       <button id="cSkip" class="ghost-btn">Skip for now</button>
     </div>
