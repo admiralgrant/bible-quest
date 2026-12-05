@@ -269,8 +269,8 @@ async function load() {
 
   const r = await api("/admin/recent");
   $("recentUsers").innerHTML = r.users.length
-    ? `<table><tr><th>Email</th><th>Plan</th><th>Email</th><th>Joined</th></tr>${r.users.map((u) =>
-        `<tr><td>${esc(u.email)}</td><td>${planPill(u.plan)}</td><td>${u.email_verified ? '<span class="pill ok">verified</span>' : '<span class="pill pend">pending</span>'}</td><td>${(u.created_at || "").slice(0, 10)}</td></tr>`).join("")}</table>`
+    ? `<table><tr><th>Name</th><th>Email</th><th>Plan</th><th>Email</th><th>Joined</th></tr>${r.users.map((u) =>
+        `<tr><td>${esc([u.first_name, u.last_name].filter(Boolean).join(" ") || (u.pseudonym || "—"))}</td><td>${esc(u.email)}</td><td>${planPill(u.plan)}</td><td>${u.email_verified ? '<span class="pill ok">verified</span>' : '<span class="pill pend">pending</span>'}</td><td>${(u.created_at || "").slice(0, 10)}</td></tr>`).join("")}</table>`
     : '<p class="cap">No players yet.</p>';
 
   $("recentGames").innerHTML = r.games.length
