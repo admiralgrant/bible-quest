@@ -2390,13 +2390,15 @@
     try {
       const me = await api("/me");
       const u = me.user;
+      $("cFirst").value = u.first_name || "";
+      $("cMiddle").value = u.middle_name || "";
+      $("cLast").value = u.last_name || "";
       $("cPhone").value = u.phone || "";
       $("cCountry").value = u.country || "";
       $("cCity").value = u.city || "";
       $("cChurch").value = u.church_name || "";
       $("cReferral").value = u.referral_source || "";
       $("cLang").value = u.preferred_language || "";
-      $("cPseudonym").value = u.pseudonym || "";
       $("cMsg").textContent = "";
       show("complete");
     } catch (e) { alert(e.message); }
@@ -2455,23 +2457,26 @@
     return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
   };
   const setGreeting = (me) => {
-    const name = me.user.first_name || me.user.pseudonym || "";
+    // greet by FIRST NAME only — pseudonym is for public play, never the greeting
+    const name = me.user.first_name || "";
     $("hGreet").textContent = name ? `${greetTime()}, ${name}` : `${greetTime()}, friend`;
   };
   const maybeCompleteProfile = (me) => {
     // popup for users missing required names, or once for optional fields
-    const optionalMissing = !me.user.phone && !me.user.country && !me.user.city && !me.user.church_name && !me.user.referral_source && !me.user.pseudonym;
+    const optionalMissing = !me.user.phone && !me.user.country && !me.user.city && !me.user.church_name && !me.user.referral_source;
     const needsPrompt = !me.user.first_name || !me.user.last_name || optionalMissing;
     if (!needsPrompt) return;
     try { if (localStorage.getItem("deeper_profile_skipped")) return; } catch { }
     const u = me.user;
+    $("cFirst").value = u.first_name || "";
+    $("cMiddle").value = u.middle_name || "";
+    $("cLast").value = u.last_name || "";
     $("cPhone").value = u.phone || "";
     $("cCountry").value = u.country || "";
     $("cCity").value = u.city || "";
     $("cChurch").value = u.church_name || "";
     $("cReferral").value = u.referral_source || "";
     $("cLang").value = u.preferred_language || "";
-    $("cPseudonym").value = u.pseudonym || "";
     $("cMsg").textContent = "";
     show("complete");
   };
@@ -2482,11 +2487,17 @@
   });
   $("cSave").addEventListener("click", async () => {
     $("cMsg").textContent = "";
+    if (!$("cFirst").value.trim() || !$("cLast").value.trim()) {
+      $("cMsg").textContent = "First name and last name are required.";
+      $("cMsg").className = "feedback bad";
+      return;
+    }
     try {
       const d = await api("/profile", { method: "POST", body: JSON.stringify({
+        first_name: $("cFirst").value, middle_name: $("cMiddle").value, last_name: $("cLast").value,
         phone: $("cPhone").value, country: $("cCountry").value, city: $("cCity").value,
         church_name: $("cChurch").value, referral_source: $("cReferral").value,
-        preferred_language: $("cLang").value, pseudonym: $("cPseudonym").value,
+        preferred_language: $("cLang").value,
       }) });
       const me = await api("/me");
       setGreeting(me);
