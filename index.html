@@ -87,10 +87,10 @@
         <b>Word Scramble</b>
         <span class="mode-sub">Unscramble names and places of the Bible</span>
       </button>
-      <button class="mode-card" data-mode="builder">
-        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/></svg></span>
-        <b>Word Builder</b>
-        <span class="mode-sub">Form words from letter tiles against the clock</span>
+      <button class="mode-card" data-mode="board">
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M3 15h18M15 3v18"/></svg></span>
+        <b>Word Board</b>
+        <span class="mode-sub">Scrabble-style board game with words from the Bible</span>
       </button>
       <button class="mode-card" data-mode="verse">
         <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
@@ -363,25 +363,27 @@
     </div>
   </section>
 
-  <!-- WORD BUILDER -->
-  <section id="builder" class="screen hidden">
+  <!-- WORD BOARD -->
+  <section id="board" class="screen hidden">
     <button class="back" data-back="home">← Back</button>
-    <p class="eyebrow">Word Builder</p>
-    <h2>Build words, beat the clock</h2>
-    <p class="tagline">Tap tiles to form a word, then submit. Longer words score big bonuses. 90 seconds on the clock.</p>
+    <p class="eyebrow">Word Board</p>
+    <h2>Scrabble-style, Bible words</h2>
+    <p class="tagline">Place tiles to form words <b>found in the Bible</b> — every word you play must appear in the King James Bible (like GRACE, MOSES, PSALM). Coloured squares multiply your score, and the first word must cover the centre star.</p>
     <div class="b-hud">
-      <span class="b-chip" id="bTimer">90s</span>
-      <span class="b-chip" id="bScore">0 pts</span>
+      <span class="b-chip" id="bdScore">0 pts</span>
+      <span class="b-chip" id="bdTiles">100 tiles</span>
     </div>
-    <div id="bWords" class="b-words"></div>
-    <div id="bTray" class="b-tray"><span class="b-tray-hint">Your word appears here</span></div>
-    <p id="bMsg" class="feedback"></p>
-    <div id="bRack" class="b-rack"></div>
+    <div class="b-notice">Heads up: only words found in the Bible count. Tap tiles from your rack, place them on the board in one straight line, then press Play word.</div>
+    <div id="bdWords" class="b-words"></div>
+    <div id="bdBoard" class="bd-board"></div>
+    <p id="bdMsg" class="feedback"></p>
+    <div id="bdRack" class="b-rack"></div>
     <div class="b-actions">
-      <button id="bClear" class="ghost-btn">Clear</button>
-      <button id="bShuffle" class="ghost-btn">Shuffle</button>
-      <button id="bSwap" class="ghost-btn">New tiles (1 left)</button>
-      <button id="bSubmit" class="gold-btn">Submit word</button>
+      <button id="bdClear" class="ghost-btn">Clear</button>
+      <button id="bdShuffle" class="ghost-btn">Shuffle</button>
+      <button id="bdSwap" class="ghost-btn">New tiles (1 left)</button>
+      <button id="bdEnd" class="ghost-btn">End game</button>
+      <button id="bdSubmit" class="gold-btn">Play word</button>
     </div>
   </section>
 
