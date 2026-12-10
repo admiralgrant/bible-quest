@@ -1,5 +1,6 @@
-// Deeper service worker: cache the app shell for offline play
-const CACHE = "deeper-v14";
+// Deeper service worker: network-first for HTML/JS (deploys reach phones immediately),
+// cache-first for static assets.
+const CACHE = "deeper-v15";
 const SHELL = [
   ".",
   "index.html",
@@ -22,16 +23,33 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  // never cache the live backend
-  if (url.host.includes("trycloudflare.com") || url.pathname.includes("/auth") || url.pathname.includes("/room")) return;
+  // never touch the live backend
+  if (url.origin !== location.origin || url.pathname.includes("/auth") || url.pathname.includes("/room")) return;
+  // HTML, JS and navigations: network first, cache as backup
+  if (e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".js")) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request).then((hit) => hit || caches.match("index.html")))
+    );
+    return;
+  }
+  // static assets: cache first
   e.respondWith(
     caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-      if (res.ok && url.origin === location.origin) {
+      if (res.ok) {
         const clone = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, clone));
+        caches.open(CACHE).then((c) => c.put(e.request, clone)).catch(() => {});
       }
       return res;
-    }).catch(() => caches.match("index.html")))
+    }))
   );
 });
