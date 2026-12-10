@@ -1,12 +1,13 @@
 // Deeper service worker: network-first for HTML/JS (deploys reach phones immediately),
 // cache-first for static assets.
-const CACHE = "deeper-v15";
+const CACHE = "deeper-v16";
 const SHELL = [
   ".",
   "index.html",
   "admin.html",
   "styles.css",
   "game.js",
+  "words.js",
   "manifest.json",
   "icon-192.png",
   "icon-512.png",
