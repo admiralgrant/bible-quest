@@ -1457,7 +1457,7 @@
   const $ = (id) => document.getElementById(id);
   const screens = {
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
-    scramble: $("scramble"), result: $("result"), builder: $("builder"),
+    scramble: $("scramble"), result: $("result"), board: $("board"),
     verse: $("verse"), group: $("group"), room: $("room"),
     auth: $("auth"), profile: $("profile"), pricing: $("pricing"), levels: $("levels"), complete: $("complete"),
   };
@@ -1900,26 +1900,36 @@
     c.questions.forEach((q) => { q.cat = key; });
   });
 
-  // ---------- Word Builder (scrabble-style tile game) ----------
+  // ---------- Word Board (Scrabble-style, Bible dictionary) ----------
   const LETTER_VALUES = { a: 1, b: 3, c: 3, d: 2, e: 1, f: 4, g: 2, h: 4, i: 1, j: 8, k: 5, l: 1, m: 3, n: 1, o: 1, p: 3, q: 10, r: 1, s: 1, t: 1, u: 1, v: 4, w: 4, x: 8, y: 4, z: 10 };
   const LETTER_COUNTS = { a: 9, b: 2, c: 2, d: 4, e: 12, f: 2, g: 3, h: 2, i: 9, j: 1, k: 1, l: 4, m: 2, n: 6, o: 8, p: 2, q: 1, r: 6, s: 4, t: 6, u: 4, v: 2, w: 2, x: 1, y: 2, z: 1 };
-  let builder = null;
-  let builderDict = null;
-  let builderTimerId = null;
+  const BONUS = (() => {
+    const b = Array.from({ length: 15 }, () => Array(15).fill(null));
+    const set = (cells, type) => cells.forEach(([r, c]) => { b[r][c] = type; });
+    set([[0,0],[0,7],[0,14],[7,0],[7,14],[14,0],[14,7],[14,14]], "TW");
+    set([[1,1],[2,2],[3,3],[4,4],[10,10],[11,11],[12,12],[13,13],[1,13],[2,12],[3,11],[4,10],[10,4],[11,3],[12,2],[13,1]], "DW");
+    set([[1,5],[1,9],[5,1],[5,5],[5,9],[5,13],[9,1],[9,5],[9,9],[9,13],[13,5],[13,9]], "TL");
+    set([[0,3],[0,11],[2,6],[2,8],[3,0],[3,7],[3,14],[6,2],[6,6],[6,8],[6,12],[7,3],[7,11],[8,2],[8,6],[8,8],[8,12],[11,0],[11,7],[11,14],[12,6],[12,8],[14,3],[14,11]], "DL");
+    b[7][7] = "STAR";
+    return b;
+  })();
+  const BONUS_LABEL = { TW: "3W", DW: "2W", TL: "3L", DL: "2L", STAR: "★" };
+  let board = null;
+  let boardDict = null;
 
-  function loadBuilderDict() {
+  function loadBoardDict() {
     return new Promise((res, rej) => {
-      if (builderDict) return res(builderDict);
+      if (boardDict) return res(boardDict);
       const s = document.createElement("script");
-      s.src = "words.js";
+      s.src = "bible-words.js";
       s.onload = () => {
         try {
           const list = window.DEEPER_WORDS || "";
-          builderDict = new Set(list.split("\n"));
-          res(builderDict);
+          boardDict = new Set(list.split("\n"));
+          res(boardDict);
         } catch (e) { rej(e); }
       };
-      s.onerror = () => rej(new Error("Dictionary failed to load. Check your connection."));
+      s.onerror = () => rej(new Error("Word list failed to load. Check your connection."));
       document.head.appendChild(s);
     });
   }
@@ -1928,129 +1938,229 @@
     for (const [ch, n] of Object.entries(LETTER_COUNTS)) for (let i = 0; i < n; i++) bag.push(ch);
     return shuffle(bag);
   }
-  function builderRefill() {
-    while (builder.rack.length < 7 && builder.bag.length) builder.rack.push(builder.bag.pop());
-  }
-  function renderBuilder() {
-    $("bRack").innerHTML = builder.rack.map((ch, i) =>
-      `<button class="b-tile" data-i="${i}"><b>${ch.toUpperCase()}</b><span>${LETTER_VALUES[ch]}</span></button>`).join("");
-    $("bRack").querySelectorAll(".b-tile").forEach((t) => t.addEventListener("click", () => {
-      if (builder.over) return;
-      const i = Number(t.dataset.i);
-      const [ch] = builder.rack.splice(i, 1);
-      builder.tray.push(ch);
-      renderBuilder();
+  function cellKey(r, c) { return r + "," + c; }
+  function renderBoard() {
+    const el = $("bdBoard");
+    el.innerHTML = "";
+    for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 15; c++) {
+        const cell = document.createElement("div");
+        const b = BONUS[r][c];
+        const tile = board.grid[r][c];
+        cell.className = "bd-cell" + (b ? " bd-" + b : "") + (board.newSet.has(cellKey(r, c)) ? " bd-new" : "");
+        cell.dataset.rc = cellKey(r, c);
+        if (tile) {
+          cell.innerHTML = `<b>${tile.ch.toUpperCase()}</b><span>${LETTER_VALUES[tile.ch]}</span>`;
+        } else if (b) {
+          cell.innerHTML = `<span class="bd-bonus">${BONUS_LABEL[b]}</span>`;
+        }
+        el.appendChild(cell);
+      }
+    }
+    el.querySelectorAll(".bd-cell").forEach((cell) => cell.addEventListener("click", () => {
+      if (board.over) return;
+      const [r, c] = cell.dataset.rc.split(",").map(Number);
+      const key = cellKey(r, c);
+      if (board.grid[r][c]) {
+        // return a tile placed this turn to the rack
+        if (board.newSet.has(key)) {
+          board.rack.push(board.grid[r][c].ch);
+          board.grid[r][c] = null;
+          board.newSet.delete(key);
+          board.sel = null;
+          $("bdMsg").textContent = "";
+          renderBoard();
+        }
+      } else if (board.sel !== null && board.rack[board.sel]) {
+        const ch = board.rack.splice(board.sel, 1)[0];
+        board.grid[r][c] = { ch };
+        board.newSet.add(key);
+        board.sel = null;
+        $("bdMsg").textContent = "";
+        renderBoard();
+      }
     }));
-    $("bTray").innerHTML = builder.tray.length
-      ? builder.tray.map((ch) => `<span class="b-ttile">${ch.toUpperCase()}</span>`).join("")
-      : '<span class="b-tray-hint">Your word appears here</span>';
-    $("bScore").textContent = builder.score + " pts";
-    $("bTimer").textContent = builder.timeLeft + "s";
-    $("bWords").innerHTML = builder.words.map((w) => `<span class="b-wchip">${w}</span>`).join("");
-    $("bSwap").textContent = `New tiles (${builder.swaps} left)`;
-    if (builder.over) $("bRack").innerHTML = "";
+    // rack
+    $("bdRack").innerHTML = board.rack.map((ch, i) =>
+      `<button class="b-tile${board.sel === i ? " b-sel" : ""}" data-i="${i}"><b>${ch.toUpperCase()}</b><span>${LETTER_VALUES[ch]}</span></button>`).join("");
+    $("bdRack").querySelectorAll(".b-tile").forEach((t) => t.addEventListener("click", () => {
+      if (board.over) return;
+      board.sel = board.sel === Number(t.dataset.i) ? null : Number(t.dataset.i);
+      renderBoard();
+    }));
+    $("bdScore").textContent = board.score + " pts";
+    $("bdTiles").textContent = board.bag.length + " tiles";
+    $("bdWords").innerHTML = board.words.map((w) => `<span class="b-wchip">${w}</span>`).join("");
+    $("bdSwap").textContent = `New tiles (${board.swaps} left)`;
   }
-  function builderTick() {
-    builder.timeLeft -= 1;
-    renderBuilder();
-    if (builder.timeLeft <= 0) endBuilder();
+  function collectRuns() {
+    const runs = [];
+    const seen = new Set();
+    const cells = [...board.newSet].map((k) => k.split(",").map(Number));
+    for (const [r, c] of cells) {
+      // horizontal
+      let c0 = c; while (c0 > 0 && board.grid[r][c0 - 1]) c0--;
+      let c1 = c; while (c1 < 14 && board.grid[r][c1 + 1]) c1++;
+      const hKey = "h" + r + "," + c0;
+      if (c1 - c0 >= 1 && !seen.has(hKey)) {
+        seen.add(hKey);
+        const run = [];
+        for (let cc = c0; cc <= c1; cc++) run.push({ r, c: cc, ch: board.grid[r][cc].ch, isNew: board.newSet.has(cellKey(r, cc)) });
+        runs.push(run);
+      }
+      // vertical
+      let r0 = r; while (r0 > 0 && board.grid[r0 - 1][c]) r0--;
+      let r1 = r; while (r1 < 14 && board.grid[r1 + 1][c]) r1++;
+      const vKey = "v" + r0 + "," + c;
+      if (r1 - r0 >= 1 && !seen.has(vKey)) {
+        seen.add(vKey);
+        const run = [];
+        for (let rr = r0; rr <= r1; rr++) run.push({ r: rr, c, ch: board.grid[rr][c].ch, isNew: board.newSet.has(cellKey(rr, c)) });
+        runs.push(run);
+      }
+    }
+    return runs;
   }
-  const startBuilder = async () => {
-    $("bMsg").textContent = "";
-    try { await loadBuilderDict(); } catch (e) { $("bMsg").textContent = e.message; $("bMsg").className = "feedback bad"; return; }
-    builder = { bag: makeBag(), rack: [], tray: [], score: 0, words: [], timeLeft: 90, swaps: 1, over: false };
-    // test hook: a preseeded rack for verification runs (never shown in the UI)
+  function submitBoard() {
+    if (!board.newSet.size) { $("bdMsg").textContent = "Place some tiles first."; $("bdMsg").className = "feedback bad"; return; }
+    const cells = [...board.newSet].map((k) => k.split(",").map(Number));
+    const sameRow = cells.every(([r]) => r === cells[0][0]);
+    const sameCol = cells.every(([, c]) => c === cells[0][1]);
+    if (!sameRow && !sameCol) { $("bdMsg").textContent = "Tiles must be in one straight line."; $("bdMsg").className = "feedback bad"; return; }
+    if (sameRow) {
+      const r = cells[0][0];
+      const cs = cells.map(([, c]) => c).sort((a, b) => a - b);
+      for (let c = cs[0]; c <= cs[cs.length - 1]; c++) {
+        if (!board.newSet.has(cellKey(r, c)) && !board.grid[r][c]) { $("bdMsg").textContent = "No gaps — place tiles side by side."; $("bdMsg").className = "feedback bad"; return; }
+      }
+    } else {
+      const c = cells[0][1];
+      const rs = cells.map(([r]) => r).sort((a, b) => a - b);
+      for (let r = rs[0]; r <= rs[rs.length - 1]; r++) {
+        if (!board.newSet.has(cellKey(r, c)) && !board.grid[r][c]) { $("bdMsg").textContent = "No gaps — place tiles side by side."; $("bdMsg").className = "feedback bad"; return; }
+      }
+    }
+    let anyExisting = false;
+    outer: for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 15; c++) {
+        if (board.grid[r][c] && !board.newSet.has(cellKey(r, c))) { anyExisting = true; break outer; }
+      }
+    }
+    if (!anyExisting) {
+      if (!board.newSet.has("7,7")) { $("bdMsg").textContent = "The first word must cover the centre star."; $("bdMsg").className = "feedback bad"; return; }
+    } else {
+      const touches = cells.some(([r, c]) => [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dr, dc]) => {
+        const rr = r + dr, cc = c + dc;
+        return rr >= 0 && rr < 15 && cc >= 0 && cc < 15 && board.grid[rr][cc] && !board.newSet.has(cellKey(rr, cc));
+      }));
+      if (!touches) { $("bdMsg").textContent = "New tiles must touch words already on the board."; $("bdMsg").className = "feedback bad"; return; }
+    }
+    const runs = collectRuns();
+    for (const run of runs) {
+      const word = run.map((x) => x.ch).join("");
+      if (!boardDict.has(word)) { $("bdMsg").textContent = `"${word.toUpperCase()}" isn't a word found in the Bible.`; $("bdMsg").className = "feedback bad"; return; }
+    }
+    // score
+    let total = 0;
+    const found = [];
+    for (const run of runs) {
+      let base = 0, mult = 1;
+      for (const x of run) {
+        let v = LETTER_VALUES[x.ch];
+        if (x.isNew) {
+          const b = BONUS[x.r][x.c];
+          if (b === "DL") v *= 2;
+          else if (b === "TL") v *= 3;
+          else if (b === "DW" || b === "STAR") mult *= 2;
+          else if (b === "TW") mult *= 3;
+        }
+        base += v;
+      }
+      total += base * mult;
+      found.push(run.map((x) => x.ch).join(""));
+    }
+    if (cells.length === 7) total += 50;
+    board.score += total;
+    board.words.push(...found);
+    board.newSet.clear();
+    board.sel = null;
+    while (board.rack.length < 7 && board.bag.length) board.rack.push(board.bag.pop());
+    $("bdMsg").textContent = `+${total} points`;
+    $("bdMsg").className = "feedback good";
+    renderBoard();
+    if (!board.rack.length && !board.bag.length) endBoard();
+  }
+  const startBoard = async () => {
+    $("bdMsg").textContent = "";
+    try { await loadBoardDict(); } catch (e) { $("bdMsg").textContent = e.message; $("bdMsg").className = "feedback bad"; return; }
+    board = { grid: Array.from({ length: 15 }, () => Array(15).fill(null)), bag: makeBag(), rack: [], newSet: new Set(), sel: null, score: 0, words: [], swaps: 1, over: false };
+    // test hook
     try {
-      const seed = localStorage.getItem("deeper_builder_seed");
+      const seed = localStorage.getItem("deeper_board_seed");
       if (seed) {
         const seedLetters = seed.toLowerCase().split("").filter((c) => LETTER_VALUES[c]);
         for (const ch of seedLetters) {
-          const bi = builder.bag.indexOf(ch);
-          if (bi >= 0) builder.bag.splice(bi, 1);
+          const bi = board.bag.indexOf(ch);
+          if (bi >= 0) board.bag.splice(bi, 1);
         }
-        builder.rack = seedLetters;
-        localStorage.removeItem("deeper_builder_seed");
+        board.rack = seedLetters;
+        localStorage.removeItem("deeper_board_seed");
       }
     } catch { }
-    builderRefill();
-    renderBuilder();
-    show("builder");
-    clearInterval(builderTimerId);
-    builderTimerId = setInterval(builderTick, 1000);
+    while (board.rack.length < 7 && board.bag.length) board.rack.push(board.bag.pop());
+    renderBoard();
+    show("board");
   };
-  const endBuilder = () => {
-    if (!builder || builder.over) return;
-    builder.over = true;
-    clearInterval(builderTimerId);
-    const n = builder.words.length;
-    const best = builder.words.reduce((a, b) => (b.length > a.length ? b : a), "");
-    saveBest(builder.score);
-    track("builder", { mode: "builder", score: builder.score, correct: n, total: n });
+  const endBoard = () => {
+    if (!board || board.over) return;
+    board.over = true;
+    const n = board.words.length;
+    const best = board.words.reduce((a, b) => (b.length > a.length ? b : a), "");
+    saveBest(board.score);
+    track("board", { mode: "board", score: board.score, correct: n, total: n });
     soundWin();
-    $("rModeLabel").textContent = "Word Builder Complete";
-    $("rGrade").textContent = builder.score >= 150 ? "Word Master!" : builder.score >= 80 ? "Great vocabulary!" : builder.score >= 30 ? "Nice words!" : "Keep building!";
+    $("rModeLabel").textContent = "Word Board Complete";
+    $("rGrade").textContent = board.score >= 100 ? "Word Master!" : board.score >= 50 ? "Great words!" : board.score >= 20 ? "Nice start!" : "Keep building!";
     $("rText").textContent = n
-      ? `You built ${n} word${n === 1 ? "" : "s"} in 90 seconds${best ? ` — best word: ${best.toUpperCase()}` : ""}.`
-      : "The clock ran out before a word landed. Tap Play again and go again!";
-    $("rScore").textContent = String(builder.score);
+      ? `You played ${n} word${n === 1 ? "" : "s"} on the board${best ? ` — best word: ${best.toUpperCase()}` : ""}.`
+      : "The game ended before a word landed. Tap Play again and go again!";
+    $("rScore").textContent = String(board.score);
     $("rCorrect").textContent = `${n} word${n === 1 ? "" : "s"}`;
     $("rStreak").textContent = best ? best.toUpperCase() : "—";
     $("rAd").classList.toggle("hidden", premiumState.plan !== "free");
-    $("rAgain").onclick = () => startBuilder();
+    $("rAgain").onclick = () => startBoard();
     show("result");
   };
-  $("bClear").addEventListener("click", () => {
-    if (!builder || builder.over) return;
-    builder.rack.push(...builder.tray);
-    builder.tray = [];
-    $("bMsg").textContent = "";
-    renderBuilder();
-  });
-  $("bShuffle").addEventListener("click", () => {
-    if (!builder || builder.over) return;
-    builder.rack = shuffle(builder.rack);
-    renderBuilder();
-  });
-  $("bSwap").addEventListener("click", () => {
-    if (!builder || builder.over || builder.swaps < 1) return;
-    builder.bag.push(...builder.rack);
-    builder.rack = [];
-    builder.bag = shuffle(builder.bag);
-    builder.swaps -= 1;
-    builderRefill();
-    $("bMsg").textContent = "";
-    renderBuilder();
-  });
-  $("bSubmit").addEventListener("click", () => {
-    if (!builder || builder.over) return;
-    const word = builder.tray.join("");
-    if (word.length < 3) {
-      $("bMsg").textContent = "Words need at least 3 letters.";
-      $("bMsg").className = "feedback bad";
-      return;
+  $("bdClear").addEventListener("click", () => {
+    if (!board || board.over) return;
+    for (const k of [...board.newSet]) {
+      const [r, c] = k.split(",").map(Number);
+      board.rack.push(board.grid[r][c].ch);
+      board.grid[r][c] = null;
     }
-    if (!builderDict.has(word)) {
-      $("bMsg").textContent = `"${word.toUpperCase()}" isn't in the dictionary. 3 seconds off the clock.`;
-      $("bMsg").className = "feedback bad";
-      builder.timeLeft = Math.max(0, builder.timeLeft - 3);
-      builder.rack.push(...builder.tray);
-      builder.tray = [];
-      renderBuilder();
-      return;
-    }
-    let pts = word.split("").reduce((s, c) => s + LETTER_VALUES[c], 0);
-    if (word.length >= 7) pts += 20;
-    else if (word.length >= 6) pts += 10;
-    else if (word.length >= 5) pts += 5;
-    builder.score += pts;
-    builder.words.push(word);
-    builder.tray = [];
-    builderRefill();
-    $("bMsg").textContent = `+${pts} points`;
-    $("bMsg").className = "feedback good";
-    renderBuilder();
-    if (!builder.rack.length && !builder.bag.length) endBuilder();
+    board.newSet.clear();
+    board.sel = null;
+    $("bdMsg").textContent = "";
+    renderBoard();
   });
+  $("bdShuffle").addEventListener("click", () => {
+    if (!board || board.over) return;
+    board.rack = shuffle(board.rack);
+    renderBoard();
+  });
+  $("bdSwap").addEventListener("click", () => {
+    if (!board || board.over || board.swaps < 1) return;
+    board.bag.push(...board.rack);
+    board.rack = [];
+    board.bag = shuffle(board.bag);
+    board.swaps -= 1;
+    while (board.rack.length < 7 && board.bag.length) board.rack.push(board.bag.pop());
+    $("bdMsg").textContent = "";
+    renderBoard();
+  });
+  $("bdEnd").addEventListener("click", endBoard);
+  $("bdSubmit").addEventListener("click", submitBoard);
+
 
   // ---------- Verse of the day ----------
   const showVerse = () => {
@@ -2693,7 +2803,7 @@
       const go = () => {
         if (mode === "quiz") { renderCategories(); show("pick"); }
         else if (mode === "scramble") { showScrambleLevels(); }
-        else if (mode === "builder") { startBuilder(); }
+        else if (mode === "board") { startBoard(); }
         else if (mode === "verse") { showVerse(); }
         else if (mode === "group") { show("group"); }
       };
