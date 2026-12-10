@@ -1457,7 +1457,7 @@
   const $ = (id) => document.getElementById(id);
   const screens = {
     home: $("home"), pick: $("pick"), quiz: $("quiz"),
-    scramble: $("scramble"), result: $("result"),
+    scramble: $("scramble"), result: $("result"), builder: $("builder"),
     verse: $("verse"), group: $("group"), room: $("room"),
     auth: $("auth"), profile: $("profile"), pricing: $("pricing"), levels: $("levels"), complete: $("complete"),
   };
@@ -1772,7 +1772,9 @@
     });
     show("levels");
   };
-  const startScramble = (level) => {
+  let lastScrambleLevel = "mixed";
+  const startScramble = (level = lastScrambleLevel) => {
+    lastScrambleLevel = level;
     const pool = level === "mixed" ? SCRAMBLE_ALL : SCRAMBLE_ALL.filter(([, , lvl]) => lvl === level);
     // avoid repeating the last words played
     let recentWords = [];
@@ -1896,6 +1898,158 @@
   // attach category to each question at load
   Object.entries(CATEGORIES).forEach(([key, c]) => {
     c.questions.forEach((q) => { q.cat = key; });
+  });
+
+  // ---------- Word Builder (scrabble-style tile game) ----------
+  const LETTER_VALUES = { a: 1, b: 3, c: 3, d: 2, e: 1, f: 4, g: 2, h: 4, i: 1, j: 8, k: 5, l: 1, m: 3, n: 1, o: 1, p: 3, q: 10, r: 1, s: 1, t: 1, u: 1, v: 4, w: 4, x: 8, y: 4, z: 10 };
+  const LETTER_COUNTS = { a: 9, b: 2, c: 2, d: 4, e: 12, f: 2, g: 3, h: 2, i: 9, j: 1, k: 1, l: 4, m: 2, n: 6, o: 8, p: 2, q: 1, r: 6, s: 4, t: 6, u: 4, v: 2, w: 2, x: 1, y: 2, z: 1 };
+  let builder = null;
+  let builderDict = null;
+  let builderTimerId = null;
+
+  function loadBuilderDict() {
+    return new Promise((res, rej) => {
+      if (builderDict) return res(builderDict);
+      const s = document.createElement("script");
+      s.src = "words.js";
+      s.onload = () => {
+        try {
+          const list = window.DEEPER_WORDS || "";
+          builderDict = new Set(list.split("\n"));
+          res(builderDict);
+        } catch (e) { rej(e); }
+      };
+      s.onerror = () => rej(new Error("Dictionary failed to load. Check your connection."));
+      document.head.appendChild(s);
+    });
+  }
+  function makeBag() {
+    const bag = [];
+    for (const [ch, n] of Object.entries(LETTER_COUNTS)) for (let i = 0; i < n; i++) bag.push(ch);
+    return shuffle(bag);
+  }
+  function builderRefill() {
+    while (builder.rack.length < 7 && builder.bag.length) builder.rack.push(builder.bag.pop());
+  }
+  function renderBuilder() {
+    $("bRack").innerHTML = builder.rack.map((ch, i) =>
+      `<button class="b-tile" data-i="${i}"><b>${ch.toUpperCase()}</b><span>${LETTER_VALUES[ch]}</span></button>`).join("");
+    $("bRack").querySelectorAll(".b-tile").forEach((t) => t.addEventListener("click", () => {
+      if (builder.over) return;
+      const i = Number(t.dataset.i);
+      const [ch] = builder.rack.splice(i, 1);
+      builder.tray.push(ch);
+      renderBuilder();
+    }));
+    $("bTray").innerHTML = builder.tray.length
+      ? builder.tray.map((ch) => `<span class="b-ttile">${ch.toUpperCase()}</span>`).join("")
+      : '<span class="b-tray-hint">Your word appears here</span>';
+    $("bScore").textContent = builder.score + " pts";
+    $("bTimer").textContent = builder.timeLeft + "s";
+    $("bWords").innerHTML = builder.words.map((w) => `<span class="b-wchip">${w}</span>`).join("");
+    $("bSwap").textContent = `New tiles (${builder.swaps} left)`;
+    if (builder.over) $("bRack").innerHTML = "";
+  }
+  function builderTick() {
+    builder.timeLeft -= 1;
+    renderBuilder();
+    if (builder.timeLeft <= 0) endBuilder();
+  }
+  const startBuilder = async () => {
+    $("bMsg").textContent = "";
+    try { await loadBuilderDict(); } catch (e) { $("bMsg").textContent = e.message; $("bMsg").className = "feedback bad"; return; }
+    builder = { bag: makeBag(), rack: [], tray: [], score: 0, words: [], timeLeft: 90, swaps: 1, over: false };
+    // test hook: a preseeded rack for verification runs (never shown in the UI)
+    try {
+      const seed = localStorage.getItem("deeper_builder_seed");
+      if (seed) {
+        const seedLetters = seed.toLowerCase().split("").filter((c) => LETTER_VALUES[c]);
+        for (const ch of seedLetters) {
+          const bi = builder.bag.indexOf(ch);
+          if (bi >= 0) builder.bag.splice(bi, 1);
+        }
+        builder.rack = seedLetters;
+        localStorage.removeItem("deeper_builder_seed");
+      }
+    } catch { }
+    builderRefill();
+    renderBuilder();
+    show("builder");
+    clearInterval(builderTimerId);
+    builderTimerId = setInterval(builderTick, 1000);
+  };
+  const endBuilder = () => {
+    if (!builder || builder.over) return;
+    builder.over = true;
+    clearInterval(builderTimerId);
+    const n = builder.words.length;
+    const best = builder.words.reduce((a, b) => (b.length > a.length ? b : a), "");
+    saveBest(builder.score);
+    track("builder", { mode: "builder", score: builder.score, correct: n, total: n });
+    soundWin();
+    $("rModeLabel").textContent = "Word Builder Complete";
+    $("rGrade").textContent = builder.score >= 150 ? "Word Master!" : builder.score >= 80 ? "Great vocabulary!" : builder.score >= 30 ? "Nice words!" : "Keep building!";
+    $("rText").textContent = n
+      ? `You built ${n} word${n === 1 ? "" : "s"} in 90 seconds${best ? ` — best word: ${best.toUpperCase()}` : ""}.`
+      : "The clock ran out before a word landed. Tap Play again and go again!";
+    $("rScore").textContent = String(builder.score);
+    $("rCorrect").textContent = `${n} word${n === 1 ? "" : "s"}`;
+    $("rStreak").textContent = best ? best.toUpperCase() : "—";
+    $("rAd").classList.toggle("hidden", premiumState.plan !== "free");
+    $("rAgain").onclick = () => startBuilder();
+    show("result");
+  };
+  $("bClear").addEventListener("click", () => {
+    if (!builder || builder.over) return;
+    builder.rack.push(...builder.tray);
+    builder.tray = [];
+    $("bMsg").textContent = "";
+    renderBuilder();
+  });
+  $("bShuffle").addEventListener("click", () => {
+    if (!builder || builder.over) return;
+    builder.rack = shuffle(builder.rack);
+    renderBuilder();
+  });
+  $("bSwap").addEventListener("click", () => {
+    if (!builder || builder.over || builder.swaps < 1) return;
+    builder.bag.push(...builder.rack);
+    builder.rack = [];
+    builder.bag = shuffle(builder.bag);
+    builder.swaps -= 1;
+    builderRefill();
+    $("bMsg").textContent = "";
+    renderBuilder();
+  });
+  $("bSubmit").addEventListener("click", () => {
+    if (!builder || builder.over) return;
+    const word = builder.tray.join("");
+    if (word.length < 3) {
+      $("bMsg").textContent = "Words need at least 3 letters.";
+      $("bMsg").className = "feedback bad";
+      return;
+    }
+    if (!builderDict.has(word)) {
+      $("bMsg").textContent = `"${word.toUpperCase()}" isn't in the dictionary. 3 seconds off the clock.`;
+      $("bMsg").className = "feedback bad";
+      builder.timeLeft = Math.max(0, builder.timeLeft - 3);
+      builder.rack.push(...builder.tray);
+      builder.tray = [];
+      renderBuilder();
+      return;
+    }
+    let pts = word.split("").reduce((s, c) => s + LETTER_VALUES[c], 0);
+    if (word.length >= 7) pts += 20;
+    else if (word.length >= 6) pts += 10;
+    else if (word.length >= 5) pts += 5;
+    builder.score += pts;
+    builder.words.push(word);
+    builder.tray = [];
+    builderRefill();
+    $("bMsg").textContent = `+${pts} points`;
+    $("bMsg").className = "feedback good";
+    renderBuilder();
+    if (!builder.rack.length && !builder.bag.length) endBuilder();
   });
 
   // ---------- Verse of the day ----------
@@ -2539,6 +2693,7 @@
       const go = () => {
         if (mode === "quiz") { renderCategories(); show("pick"); }
         else if (mode === "scramble") { showScrambleLevels(); }
+        else if (mode === "builder") { startBuilder(); }
         else if (mode === "verse") { showVerse(); }
         else if (mode === "group") { show("group"); }
       };
