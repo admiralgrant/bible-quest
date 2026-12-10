@@ -87,6 +87,11 @@
         <b>Word Scramble</b>
         <span class="mode-sub">Unscramble names and places of the Bible</span>
       </button>
+      <button class="mode-card" data-mode="builder">
+        <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/></svg></span>
+        <b>Word Builder</b>
+        <span class="mode-sub">Form words from letter tiles against the clock</span>
+      </button>
       <button class="mode-card" data-mode="verse">
         <span class="mode-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
         <b>Verse of the Day</b>
@@ -355,6 +360,28 @@
         <input id="cName" class="a-input" placeholder="Church name" />
         <button class="gold-btn" data-plan="church_monthly">Get the Church plan</button>
       </div>
+    </div>
+  </section>
+
+  <!-- WORD BUILDER -->
+  <section id="builder" class="screen hidden">
+    <button class="back" data-back="home">← Back</button>
+    <p class="eyebrow">Word Builder</p>
+    <h2>Build words, beat the clock</h2>
+    <p class="tagline">Tap tiles to form a word, then submit. Longer words score big bonuses. 90 seconds on the clock.</p>
+    <div class="b-hud">
+      <span class="b-chip" id="bTimer">90s</span>
+      <span class="b-chip" id="bScore">0 pts</span>
+    </div>
+    <div id="bWords" class="b-words"></div>
+    <div id="bTray" class="b-tray"><span class="b-tray-hint">Your word appears here</span></div>
+    <p id="bMsg" class="feedback"></p>
+    <div id="bRack" class="b-rack"></div>
+    <div class="b-actions">
+      <button id="bClear" class="ghost-btn">Clear</button>
+      <button id="bShuffle" class="ghost-btn">Shuffle</button>
+      <button id="bSwap" class="ghost-btn">New tiles (1 left)</button>
+      <button id="bSubmit" class="gold-btn">Submit word</button>
     </div>
   </section>
 
