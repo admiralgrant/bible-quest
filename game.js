@@ -1947,7 +1947,7 @@
         const cell = document.createElement("div");
         const b = BONUS[r][c];
         const tile = board.grid[r][c];
-        cell.className = "bd-cell" + (b ? " bd-" + b : "") + (board.newSet.has(cellKey(r, c)) ? " bd-new" : "");
+        cell.className = "bd-cell" + (b ? " bd-" + b : "") + (board.newSet.has(cellKey(r, c)) ? " bd-new" : "") + (tile ? " bd-tile tv" + LETTER_VALUES[tile.ch] : "");
         cell.dataset.rc = cellKey(r, c);
         if (tile) {
           cell.innerHTML = `<b>${tile.ch.toUpperCase()}</b><span>${LETTER_VALUES[tile.ch]}</span>`;
@@ -1982,7 +1982,7 @@
     }));
     // rack
     $("bdRack").innerHTML = board.rack.map((ch, i) =>
-      `<button class="b-tile${board.sel === i ? " b-sel" : ""}" data-i="${i}"><b>${ch.toUpperCase()}</b><span>${LETTER_VALUES[ch]}</span></button>`).join("");
+      `<button class="b-tile tv${LETTER_VALUES[ch]}${board.sel === i ? " b-sel" : ""}" data-i="${i}"><b>${ch.toUpperCase()}</b><span>${LETTER_VALUES[ch]}</span></button>`).join("");
     $("bdRack").querySelectorAll(".b-tile").forEach((t) => t.addEventListener("click", () => {
       if (board.over) return;
       board.sel = board.sel === Number(t.dataset.i) ? null : Number(t.dataset.i);
