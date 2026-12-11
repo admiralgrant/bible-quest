@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deeper — Quiz & Word Game</title>
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("deeper_theme") || "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }
+</script>
 <meta name="description" content="Deeper: dive deeper into the consciousness of God's word as you relax and play. Quiz, word scramble, verse of the day and live group quizzes.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0716">
@@ -29,7 +32,10 @@
 <main id="app">
   <!-- AUTH -->
   <section id="auth" class="screen">
-    <p class="eyebrow">Deeper</p>
+    <div class="auth-top">
+      <p class="eyebrow">Deeper</p>
+      <button id="aTheme" class="ghost-btn theme-toggle" title="Switch theme" aria-label="Switch theme"><svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+    </div>
     <h1>Deeper</h1>
     <p class="tagline">Dive deeper into the consciousness of God's word as you relax and play. One account keeps every score, streak and reward.</p>
     <div id="authBox" class="auth-box">
@@ -57,6 +63,7 @@
         <button id="aRegBtn" class="gold-btn">Create account</button>
       </div>
       <p id="aMsg" class="feedback"></p>
+      <button id="aBrowse" class="ghost-btn">Browse the games as a guest</button>
       <div id="aVerify" class="hidden">
         <p class="tagline">We sent a verification link to your email. Click it, then sign in. Check spam if it's missing.</p>
         <button id="aResend" class="ghost-btn">Resend verification email</button>
@@ -72,7 +79,10 @@
         <p class="eyebrow">Deeper</p>
         <p id="hGreet" class="home-greet"></p>
       </div>
-      <button id="hProfile" class="ghost-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</button>
+      <div class="home-actions">
+        <button id="hTheme" class="ghost-btn theme-toggle" title="Switch theme" aria-label="Switch theme"><svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button id="hProfile" class="ghost-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</button>
+      </div>
     </div>
     <h1>Deeper</h1>
     <p class="tagline">Dive deeper into the consciousness of God's word as you relax and play. Quiz, scramble, a verse for your day, and live games with friends.</p>
