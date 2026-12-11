@@ -41,7 +41,8 @@ body::before {
 }
 #app {
   position: relative; z-index: 1;
-  width: 100%; max-width: 560px;
+  width: 100%; max-width: 1040px;
+  margin: 0 auto;
   padding: 56px 20px 40px;
   flex: 1;
   display: flex; flex-direction: column;
@@ -286,6 +287,15 @@ footer {
   .mode-cards { grid-template-columns: 1fr; }
   .letter { width: 44px; height: 50px; font-size: 22px; }
   .guess-row { font-size: 22px; }
+}
+
+@media (min-width: 900px) {
+  .mode-cards { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .cat-list { grid-template-columns: 1fr 1fr; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bd-board { max-width: 620px; width: 100%; margin: 0 auto; }
+  .b-rack { max-width: 640px; width: 100%; margin: 0 auto; }
+  .g-q, .auth-box, .panel, .g-add { max-width: 720px; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
