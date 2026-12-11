@@ -2493,6 +2493,7 @@
     show("auth");
     $("aMsg").textContent = "Sign in to play. Your scores and stats are saved to your account.";
   };
+  $("hGuestSignin").addEventListener("click", (e) => { e.preventDefault(); show("auth"); });
 
   // show/hide password eyes
   document.querySelectorAll(".pw-eye").forEach((eye) => {
@@ -2775,6 +2776,7 @@
     await verifyFromHash();
     await paidFromHash();
     if (authToken) {
+      $("hGuest").classList.add("hidden");
       flushQueue();
       loadPacks();
       let me = null;
@@ -2786,7 +2788,10 @@
         maybeCompleteProfile(me);
       }
     } else {
-      show("auth");
+      $("hGuest").classList.remove("hidden");
+      setGreeting({ user: { first_name: null } });
+      show("home");
+      renderHome();
       try {
         const s = await api("/stats");
         const labels = { quiz: "quiz games", scramble: "scramble games", group_hosted: "group games" };
