@@ -2435,6 +2435,16 @@
 
   // ---------- accounts, stats and tracking ----------
   const TOKEN_KEY = "deeper_token";
+  const THEME_KEY = "deeper_theme";
+  const applyTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem(THEME_KEY, t); } catch { }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === "light" ? "#f7f1e3" : "#1c1130";
+  };
+  const toggleTheme = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  $("hTheme").addEventListener("click", toggleTheme);
+  $("aTheme").addEventListener("click", toggleTheme);
   const USER_KEY = "deeper_user";
   const QUEUE_KEY = "deeper_queue";
   let authToken = localStorage.getItem(TOKEN_KEY) || null;
@@ -2647,7 +2657,16 @@
   $("hProfile").addEventListener("click", openProfile);
   $("pLogout").addEventListener("click", () => {
     clearAuth();
-    boot();
+    $("hGuest").classList.add("hidden");
+    $("aMsg").textContent = "You've been signed out. Until next time!";
+    $("aMsg").className = "feedback good";
+    show("auth");
+  });
+  $("aBrowse").addEventListener("click", () => {
+    $("hGuest").classList.remove("hidden");
+    setGreeting({ user: { first_name: null } });
+    show("home");
+    renderHome();
   });
 
   // edit profile reopens the completion screen
